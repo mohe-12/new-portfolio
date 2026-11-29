@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "./BrandLogo";
 import { CONTACT, NAV } from "./data";
@@ -107,7 +107,8 @@ export function SiteHeader() {
               hash="contact"
               className="group hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-accent to-primary-glow px-5 py-2 text-sm font-semibold text-accent-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow sm:inline-flex"
             >
-              Let's talk
+              <Sparkles className="size-3.5" />
+              Hire me
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
 

@@ -3,17 +3,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
   Code2,
   Download,
   ExternalLink,
-  FileText,
   Github,
   GraduationCap,
   Layers,
   Linkedin,
   Mail,
   MapPin,
-  Palette,
   Phone,
   Send,
   Server,
@@ -25,10 +24,10 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { WorkingProcess } from "@/components/site/WorkingProcess";
 import { CONTACT } from "@/components/site/data";
 import { FadeImg, Reveal } from "@/components/site/Reveal";
+import { SectionEyebrow } from "@/components/site/SectionEyebrow";
+import { ABOUT_STACK, PROJECTS, SERVICES, SKILLS } from "@/components/site/portfolio-data";
 const heroProfile = "/hero-profile.webp";
 const aboutProfile = "/about-picture.webp";
-import folioAsset from "@/assets/portfolio-snapshot.webp.asset.json";
-const folio = folioAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,7 +38,7 @@ export const Route = createFileRoute("/")({
         content:
           "Mohammed Hasen turns real-world operational challenges into efficient, scalable and user-friendly software.",
       },
-      { property: "og:title", content: "Mohammed Hasen — Full-Stack Developer & UI/UX Designer" },
+      { property: "og:title", content: "Mohammed Hasen — Full-Stack Developer" },
       {
         property: "og:description",
         content:
@@ -61,126 +60,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const PROJECTS = [
-  {
-    n: "01",
-    title: "Yetebabarut Beherawi Petroleum (YBP)",
-    category: "Frontend",
-    status: "Completed",
-    img: "https://i.postimg.cc/JnS2b2nc/ybp.png",
-    live: "https://ybp-website-mohe.vercel.app/",
-    repo: "https://github.com/mohe-12",
-    desc: "A responsive corporate website developed for a petroleum company in Bale Robe, Ethiopia. The platform presents the company's professional identity, services, and business information through a modern and accessible web experience.",
-    stack: ["Next.js", "React.js", "Tailwind CSS", "Vercel"],
-  },
-  {
-    n: "02",
-    title: "Employee Management System",
-    category: "Full-Stack",
-    status: "In Progress",
-    img: "https://i.postimg.cc/gcK1nmFf/ems.png",
-    repo: "https://github.com/mohe-12",
-    desc: "A full-stack employee management platform developed for Bule Hora University to centralize staff administration, attendance tracking, leave workflows, departmental operations, and role-based user management.",
-    stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
-  },
-  {
-    n: "03",
-    title: "MoziBlog",
-    category: "Full-Stack",
-    status: "In Progress",
-    img: "https://i.postimg.cc/W4rHjP7R/mozi.png",
-    repo: "https://github.com/mohe-12",
-    desc: "A multi-category content publishing platform designed to organize and present articles across technology, sports, and business. The project combines a modern frontend experience with a Laravel-powered backend.",
-    stack: ["Next.js", "TypeScript", "Laravel", "PHP", "MySQL"],
-  },
-  {
-    n: "04",
-    title: "Personal Portfolio",
-    category: "Portfolio",
-    status: "Completed",
-    img: "https://i.postimg.cc/YCNS878j/portfolio-(2).png",
-    live: "https://mohammedhasen-new-portfolio.vercel.app/",
-    repo: "https://github.com/mohe-12",
-    desc: "A responsive personal portfolio platform developed to present professional experience, technical capabilities, software projects, and career-related information through a refined digital identity.",
-    stack: ["React.js", "Next.js", "Tailwind CSS"],
-  },
-] as {
-  n: string;
-  title: string;
-  category: string;
-  status: string;
-  img: string;
-  live?: string;
-  url?: string;
-  repo?: string;
-  desc: string;
-  stack: string[];
-}[];
-
-const SERVICES = [
-  {
-    I: Layers,
-    t: "Full-Stack Development",
-    d: "End-to-end web applications, from interface to database, built to scale.",
-  },
-  {
-    I: Server,
-    t: "Backend Development",
-    d: "Secure RESTful APIs, business logic and data models that stay maintainable.",
-  },
-  {
-    I: Palette,
-    t: "UI/UX & Responsive Web Design",
-    d: "Wireframes, prototypes and pixel-tidy interfaces that work on every screen.",
-  },
-  {
-    I: FileText,
-    t: "CV & Resume Preparation",
-    d: "Clear, well-structured CVs that present your experience with confidence.",
-  },
-];
-
-const SKILLS: { g: string; items: [string, string | null][] }[] = [
-  {
-    g: "Frontend Development",
-    items: [
-      ["HTML5", "html5"],
-      ["CSS3", "css"],
-      ["JavaScript", "javascript"],
-      ["TypeScript", "typescript"],
-      ["React.js", "react"],
-      ["Next.js", "nextdotjs"],
-      ["Tailwind CSS", "tailwindcss"],
-    ],
-  },
-  {
-    g: "Backend Development",
-    items: [
-      ["Node.js", "nodedotjs"],
-      ["Express.js", "express"],
-      ["PHP", "php"],
-      ["Laravel", "laravel"],
-      ["RESTful APIs", null],
-    ],
-  },
-  {
-    g: "Database Management",
-    items: [
-      ["MongoDB", "mongodb"],
-      ["MySQL", "mysql"],
-    ],
-  },
-  {
-    g: "Tools & Platforms",
-    items: [
-      ["Git", "git"],
-      ["GitHub", "github"],
-      ["VS Code", "vscodium"],
-      ["Vercel", "vercel"],
-    ],
-  },
-];
-
 function Squiggle({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -200,13 +79,18 @@ function Squiggle({ className = "" }: { className?: string }) {
 
 function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
-    <Reveal className="mx-auto mb-14 max-w-2xl text-left sm:text-center">
-      <p className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-primary">
-        <span aria-hidden className="h-px w-10 shrink-0 bg-current opacity-40" />
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 text-2xl font-bold sm:text-3xl md:text-4xl">{title}</h2>
-      {sub && <p className="mt-4 text-muted-foreground">{sub}</p>}
+    <Reveal className="mx-auto mb-12 max-w-2xl text-left sm:mb-14 sm:text-center">
+      <SectionEyebrow className="text-primary">{eyebrow}</SectionEyebrow>
+
+      <h2 className="mt-3 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
+        {title}
+      </h2>
+
+      {sub && (
+        <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground sm:mx-auto sm:mt-4 sm:text-base">
+          {sub}
+        </p>
+      )}
     </Reveal>
   );
 }
@@ -223,45 +107,57 @@ function Index() {
           <div className="grid-dots absolute inset-0 opacity-60" />
           <Squiggle className="right-[8%] top-24 hidden text-primary-foreground/70 md:block" />
           <Squiggle className="left-[42%] top-40 hidden text-primary-foreground/50 md:block" />
-          <div className="relative mx-auto grid max-w-6xl items-end gap-10 px-5 pt-28 sm:px-6 sm:pt-32 md:grid-cols-2 md:pt-28">
-            <div className="animate-rise pb-16 md:translate-y-4 md:pb-28">
-              <p className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/15 px-4 py-1.5 text-sm font-medium">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
-                </span>{" "}
+          <div className="relative mx-auto grid max-w-6xl items-end gap-10 px-6 pt-32 md:pt-36 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="animate-rise pb-16 md:pb-28">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] backdrop-blur-sm sm:text-[13px] sm:tracking-[0.12em]">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                </span>
                 Available for new opportunities
               </p>
-              <h1 className="mt-6 text-[2.15rem] font-extrabold leading-tight sm:text-5xl md:text-[2.75rem] lg:text-5xl">
-                Hello, I'm <span className="text-accent">Mohammed Hasen</span>{" "}
-                <span className="whitespace-nowrap">Full-Stack</span> Developer
+
+              <h1 className="mt-5 font-display text-[clamp(1.7rem,6.4vw,2.5rem)] leading-[1.14] tracking-[-0.03em] font-extrabold sm:mt-7 sm:text-[clamp(2.35rem,6.6vw,4.5rem)] sm:leading-[1.05] sm:tracking-[-0.035em] lg:text-[clamp(2.6rem,4.4vw,3.4rem)] lg:leading-[1.08]">
+                <span className="block">Full-Stack Developer</span>
+                <span className="block">
+                  &amp; <span className="text-brand-gradient">Computer Engineer</span>
+                </span>
               </h1>
-              <p className="mt-6 max-w-lg text-base text-primary-foreground/80 sm:text-lg">
-                I enjoy transforming real-world operational challenges into efficient, scalable, and
-                user-friendly software solutions.
+
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-primary-foreground/80 md:text-lg">
+                Hi, I'm{" "}
+                <span className="font-semibold text-primary-foreground">Mohammed Hasen</span>. I
+                turn real-world operational challenges into efficient, scalable, and user-friendly
+                software — from databases and APIs to the last pixel of the interface.
               </p>
-              <div className="mt-9 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
+
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                 <Link
                   to="/"
                   hash="projects"
-                  className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent 
-                   px-5 py-3.5 sm:px-7 font-semibold text-accent-foreground shadow-soft transition hover:-translate-y-0.5"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-accent-foreground shadow-soft transition hover:-translate-y-0.5 hover:shadow-glow"
                 >
-                  View Projects{" "}
-                  <ArrowRight className="hidden h-4 w-4 shrink-0 transition group-hover:translate-x-1 min-[380px]:block" />
+                  View my work
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/"
                   hash="contact"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border 
-                   border-primary-foreground/40 px-5 py-3.5 sm:px-7 font-semibold transition hover:bg-primary-foreground hover:text-primary"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 bg-primary-foreground/5 px-7 py-3.5 text-base font-semibold backdrop-blur-sm transition hover:border-primary-foreground/60 hover:bg-primary-foreground hover:text-primary"
                 >
-                  Get in Touch
+                  <Mail className="h-4 w-4" />
+                  Let's talk
                 </Link>
               </div>
+
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-primary-foreground/65">
+                <Check className="mr-1.5 inline h-4 w-4 shrink-0 align-[-3px] text-accent" />
+                Open to freelance projects, full-time roles and collaborations.
+              </p>
             </div>
+
             <div className="relative flex justify-center">
-              <div className="animate-fade-soft absolute bottom-0 h-[78%] w-[82%] rounded-t-full bg-accent" />
+              <div className="animate-fade-soft absolute bottom-0 h-[75%] w-[90%] rounded-t-full bg-accent" />
               <img
                 src={heroProfile}
                 alt="Mohammed Hasen"
@@ -269,7 +165,7 @@ function Index() {
                 height={800}
                 fetchPriority="high"
                 decoding="async"
-                className="animate-rise-in relative w-[85%]  [animation-delay:150ms]"
+                className="animate-rise-in relative w-[100%]  [animation-delay:150ms]"
               />
               <div className="glass animate-float absolute right-0 top-10 sm:right-2 sm:top-16 rounded-2xl px-4 py-3 text-foreground shadow-soft md:right-0">
                 <p className="font-display text-2xl font-bold text-primary">4+</p>
@@ -333,11 +229,8 @@ function Index() {
               <div className="aspect-square" />
             </Reveal>
             <Reveal variant="right" delay={120}>
-              <p className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-primary">
-                <span aria-hidden className="h-px w-10 shrink-0 bg-current opacity-40" />
-                About me
-              </p>
-              <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+              <SectionEyebrow className="text-left text-primary">About me</SectionEyebrow>
+              <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
                 Engineering solutions, not just <span className="text-primary">screens</span>
               </h2>
               <p className="mt-6 text-muted-foreground">
@@ -365,6 +258,31 @@ function Index() {
                       Interest in scalable architecture and maintainable code.
                     </p>
                   </div>
+                </div>
+                <div className="mt-10 max-w-xl border-t border-border pt-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+                    Working daily with
+                  </p>
+                  <ul className="mt-4 flex flex-wrap items-center gap-2.5">
+                    {ABOUT_STACK.map(({ name, slug }) => (
+                      <li
+                        key={name}
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-card-foreground transition hover:border-primary/40 hover:bg-primary/5"
+                      >
+                        {slug ? (
+                          <img
+                            src={`https://cdn.simpleicons.org/${slug}`}
+                            alt=""
+                            loading="lazy"
+                            width={16}
+                            height={16}
+                            className="h-4 w-4"
+                          />
+                        ) : null}
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </Reveal>
@@ -426,15 +344,33 @@ function Index() {
                         height={800}
                         className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
                       />
-                      <span
-                        className={`absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold ${p.status === "Completed" ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground"}`}
-                      >
-                        ● {p.status}
-                      </span>
                     </div>
                     <div className="p-5 sm:p-7">
-                      <p className="font-display text-sm text-muted-foreground">Project {p.n}</p>
-                      <h3 className="mt-1 text-xl font-bold">{p.title}</h3>
+                      <div className="mb-4 flex items-center justify-between gap-3">
+                        <p className="inline-flex items-baseline gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                          Project
+                          <span className="font-display text-sm font-bold tabular-nums tracking-normal text-primary">
+                            {p.n}
+                          </span>
+                        </p>
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+                            p.status === "Completed"
+                              ? "border-primary/15 bg-primary/10 text-primary"
+                              : "border-accent/40 bg-accent/20 text-accent-foreground"
+                          }`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              p.status === "Completed" ? "bg-primary" : "bg-accent-foreground"
+                            }`}
+                          />
+                          {p.status}
+                        </span>
+                      </div>
+
+                      <h3 className="text-xl font-bold">{p.title}</h3>
                       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                       <div className="mt-5 flex flex-wrap gap-2">
                         {p.stack.map((s) => (
@@ -531,19 +467,31 @@ function Index() {
 }
 
 function ProjectTabs({ filter, setFilter }: { filter: string; setFilter: (f: string) => void }) {
+  const filters = ["All", "Frontend", "Full-Stack", "Portfolio"];
+
   return (
-    <div className="-mt-6 mb-10 flex flex-wrap justify-center gap-2">
-      {["All", "Frontend", "Full-Stack", "Portfolio"].map((f) => (
-        <Button
-          variant="ghost"
-          aria-pressed={filter === f}
-          key={f}
-          onClick={() => setFilter(f)}
-          className={`rounded-lg border px-4 py-2 text-sm font-medium transition ${filter === f ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary hover:text-primary"}`}
-        >
-          {f}
-        </Button>
-      ))}
+    <div className="-mt-6 mb-10 flex justify-center">
+      <div className="flex w-full max-w-full items-center gap-1.5 overflow-x-auto bg-muted/40 p-1.5 sm:w-fit sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {filters.map((f) => {
+          const active = filter === f;
+
+          return (
+            <Button
+              key={f}
+              variant="ghost"
+              aria-pressed={active}
+              onClick={() => setFilter(f)}
+              className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-300 ${
+                active
+                  ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 hover:text-primary-foreground"
+                  : "text-muted-foreground hover:bg-background hover:text-foreground"
+              }`}
+            >
+              {f}
+            </Button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -556,7 +504,7 @@ function TalkBanner() {
       <Reveal className="relative mx-auto grid max-w-6xl items-end gap-6 px-6 pt-16 md:grid-cols-2">
         <div className="pb-16">
           <span className="mb-4 block h-3 w-3 rounded-full bg-accent" />
-          <h2 className="text-3xl font-bold md:text-5xl">
+          <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
             Got a project?
             <br />
             Let's talk
@@ -619,12 +567,9 @@ function Contact() {
 
         {/* Contact information */}
         <Reveal variant="left" className="relative">
-          <p className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-accent">
-            <span aria-hidden className="h-px w-10 shrink-0 bg-current opacity-40" />
-            Contact
-          </p>
+          <SectionEyebrow className="text-left text-accent">Contact</SectionEyebrow>
 
-          <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
             Let's Create Something Amazing!
           </h2>
 

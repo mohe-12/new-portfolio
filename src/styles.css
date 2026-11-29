@@ -113,10 +113,44 @@
   --gradient-hero:
     radial-gradient(circle at 80% 20%, var(--primary-glow), transparent 55%),
     linear-gradient(135deg, var(--primary), oklch(0.45 0.2 280));
+  --gradient-brand: linear-gradient(100deg, var(--accent) 0%, oklch(0.88 0.13 82) 48%, oklch(0.97 0.03 90) 100%);
   --shadow-soft: 0 20px 50px -20px color-mix(in oklab, var(--primary) 35%, transparent);
   --shadow-glow:
     0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent),
     0 25px 60px -25px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.16 0.008 280);
+  --foreground: oklch(0.95 0.008 280);
+  --card: oklch(0.205 0.012 280);
+  --card-foreground: oklch(0.95 0.008 280);
+  --popover: oklch(0.23 0.012 280);
+  --popover-foreground: oklch(0.95 0.008 280);
+  --primary: oklch(0.6 0.2 275);
+  --secondary: oklch(0.27 0.035 280);
+  --secondary-foreground: oklch(0.87 0.045 280);
+  --muted: oklch(0.19 0.01 280);
+  --muted-foreground: oklch(0.75 0.018 280);
+  --border: oklch(0.34 0.018 280);
+  --input: oklch(0.38 0.018 280);
+  --ring: oklch(0.75 0.15 280);
+  --gradient-hero:
+    radial-gradient(circle at 80% 20%, oklch(0.43 0.16 285), transparent 55%),
+    linear-gradient(135deg, oklch(0.32 0.12 275), oklch(0.23 0.08 280));
+  --shadow-soft: 0 20px 50px -20px oklch(0.05 0.005 280 / 0.65);
+  --shadow-glow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent),
+    0 25px 60px -25px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+:root:not(.dark) {
+  color-scheme: light;
+}
+.theme-toggle {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
 @layer base {
@@ -146,6 +180,12 @@ h4 {
 
 @utility bg-hero {
   background: var(--gradient-hero);
+}
+@utility text-brand-gradient {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);

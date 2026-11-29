@@ -56,17 +56,16 @@ The portfolio focuses on usability, responsive design, smooth animations, and a 
 
 The project is built using modern web development technologies.
 
-| Technology | Purpose |
-|---|---|
-| React | Component-based UI development |
-| Next.js | React framework and application structure |
-| TypeScript | Type-safe development |
-| Tailwind CSS | Utility-first styling |
-| CSS3 | Custom styling and animations |
-| Framer Motion | Interactive animations |
-| Lucide React | Modern icon library |
-| Git & GitHub | Version control and collaboration |
-
+| Technology    | Purpose                                   |
+| ------------- | ----------------------------------------- |
+| React         | Component-based UI development            |
+| Next.js       | React framework and application structure |
+| TypeScript    | Type-safe development                     |
+| Tailwind CSS  | Utility-first styling                     |
+| CSS3          | Custom styling and animations             |
+| Framer Motion | Interactive animations                    |
+| Lucide React  | Modern icon library                       |
+| Git & GitHub  | Version control and collaboration         |
 
 ## 🌐 Connect With Me
 
@@ -92,4 +91,3 @@ All rights reserved unless otherwise specified.
 <p align="center">
   <sub>© 2026 Mohammed Hasen. All rights reserved.</sub>
 </p>
-

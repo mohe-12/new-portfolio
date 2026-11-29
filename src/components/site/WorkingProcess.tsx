@@ -73,8 +73,10 @@ export function WorkingProcess() {
       <div className="relative mx-auto max-w-6xl">
         <Reveal variant="right" delay={120}>
           <div className="max-w-2xl lg:mx-auto lg:text-center">
-            <SectionEyebrow className="text-primary">Process</SectionEyebrow>
-            <h2 className="mt-3 text-2xl font-bold sm:text-3xl md:text-4xl">My Working Process</h2>
+            <SectionEyebrow className="text-left text-primary">Process</SectionEyebrow>
+            <h2 className="mt-3 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
+              My Working Process
+            </h2>
           </div>
         </Reveal>
 

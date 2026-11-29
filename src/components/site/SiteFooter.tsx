@@ -27,7 +27,7 @@ export function SiteFooter() {
         <div className="flex flex-col items-center">
           <h3 className="mb-4 text-sm font-semibold text-foreground">Quick Links</h3>
 
-          <ul className="grid grid-cols-2 gap-x-10 gap-y-3 text-sm">
+          <ul className="grid grid-cols-3 gap-x-10 gap-y-3 text-sm">
             {NAV.map((n) => (
               <li key={n.id}>
                 <Link
