@@ -89,7 +89,7 @@ function SectionTitle({
   headingId: string;
 }) {
   return (
-    <Reveal className="mx-auto mb-10 max-w-2xl text-left sm:mb-14 sm:text-center">
+    <Reveal className="mx-auto mb-12 max-w-2xl text-left sm:mb-14 sm:text-center">
       <SectionEyebrow className="text-primary">{eyebrow}</SectionEyebrow>
 
       <h2
@@ -140,9 +140,9 @@ function Index() {
           <Squiggle className="right-[8%] top-28 hidden text-primary-foreground/70 md:block" />
           <Squiggle className="left-[42%] top-40 hidden text-primary-foreground/45 md:block" />
 
-          <div className="relative mx-auto grid max-w-6xl items-end gap-8 px-6 pt-28 sm:gap-12 sm:pt-32 md:pt-36 lg:grid-cols-[1.18fr_0.82fr]">
+          <div className="relative mx-auto grid max-w-6xl items-end gap-12 px-6 pt-32 md:pt-36 lg:grid-cols-[1.18fr_0.82fr]">
             {/* Left Column: Copy & CTAs */}
-            <div className="animate-rise pb-4 sm:pb-10 md:pb-16 lg:pb-20">
+            <div className="animate-rise pb-10 md:pb-16 lg:pb-20">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] shadow-sm backdrop-blur-md sm:text-[13px]">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
@@ -253,9 +253,9 @@ function Index() {
         <section
           id="about"
           aria-labelledby="about-heading"
-          className="scroll-mt-24 overflow-x-clip px-6 py-16 sm:py-24"
+          className="scroll-mt-24 overflow-x-clip px-6 py-24"
         >
-          <div className="mx-auto grid max-w-6xl items-center gap-10 sm:gap-14 md:grid-cols-2">
+          <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2">
             <Reveal variant="left" className="relative mx-auto w-full max-w-md">
               <div
                 aria-hidden="true"
@@ -308,7 +308,7 @@ function Index() {
               >
                 Engineering solutions, not just <span className="text-primary">screens</span>
               </h2>
-              <p className="mt-6 text-[15px] leading-7 text-muted-foreground sm:text-base">
+              <p className="mt-6 text-sm leading-7 text-muted-foreground sm:text-base">
                 I&apos;m a <span className="font-semibold text-foreground">software developer</span>{" "}
                 with practical{" "}
                 <span className="font-semibold text-foreground">full-stack experience</span>{" "}
@@ -369,12 +369,12 @@ function Index() {
         <section
           id="services"
           aria-labelledby="services-heading"
-          className="relative scroll-mt-24 overflow-hidden px-6 py-16 sm:py-24"
+          className="relative scroll-mt-24 overflow-hidden px-6 py-24"
         >
-          <Squiggle className="right-[10%] top-12 text-primary max-sm:hidden" />
+          <Squiggle className="right-[10%] top-12 text-primary" />
           <span
             aria-hidden="true"
-            className="absolute left-[8%] top-10 h-10 w-10 rounded-full border-4 border-accent/60 max-sm:hidden"
+            className="absolute left-[8%] top-10 h-10 w-10 rounded-full border-4 border-accent/60"
           />
           <div className="mx-auto max-w-6xl">
             <SectionTitle
@@ -382,20 +382,20 @@ function Index() {
               title="What I Can Do for You"
               headingId="services-heading"
             />
-            <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {SERVICES.map(({ I, t, d }, i) => (
                 <Reveal key={t} variant="zoom" delay={i * 100}>
                   <div
-                    className={`group h-full rounded-3xl border p-5 transition duration-300 hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground hover:shadow-glow sm:p-7 ${i === 1 ? "border-primary bg-primary text-primary-foreground shadow-glow" : "border-border bg-card"}`}
+                    className={`group h-full rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground hover:shadow-glow ${i === 1 ? "border-primary bg-primary text-primary-foreground shadow-glow" : "border-border bg-card"}`}
                   >
                     <div
-                      className={`grid h-12 w-12 place-items-center rounded-2xl transition group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground sm:h-14 sm:w-14 ${i === 1 ? "bg-primary-foreground/15" : "bg-secondary text-primary"}`}
+                      className={`grid h-14 w-14 place-items-center rounded-2xl transition group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground ${i === 1 ? "bg-primary-foreground/15" : "bg-secondary text-primary"}`}
                     >
                       <I className="h-6 w-6" />
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold sm:mt-6">{t}</h3>
+                    <h3 className="mt-6 text-lg font-semibold">{t}</h3>
                     <p
-                      className={`mt-2 text-[15px] group-hover:text-primary-foreground/80 sm:text-sm ${i === 1 ? "text-primary-foreground/80" : "text-muted-foreground"}`}
+                      className={`mt-2 text-sm group-hover:text-primary-foreground/80 ${i === 1 ? "text-primary-foreground/80" : "text-muted-foreground"}`}
                     >
                       {d}
                     </p>
@@ -410,9 +410,9 @@ function Index() {
         <section
           id="projects"
           aria-labelledby="projects-heading"
-          className="relative scroll-mt-24 overflow-hidden bg-muted px-6 py-16 sm:py-24"
+          className="relative scroll-mt-24 overflow-hidden bg-muted px-6 py-24"
         >
-          <Squiggle className="right-[12%] top-16 text-foreground/70 max-sm:hidden" />
+          <Squiggle className="right-[12%] top-16 text-foreground/70" />
           <div className="mx-auto max-w-6xl">
             <SectionTitle
               eyebrow="My Work"
@@ -421,7 +421,7 @@ function Index() {
               headingId="projects-heading"
             />
             <ProjectTabs filter={filter} setFilter={setFilter} />
-            <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
+            <div className="grid gap-8 md:grid-cols-2">
               {PROJECTS.filter((p) => filter === "All" || p.category === filter).map((p, i) => (
                 <Reveal key={`${filter}-${p.n}`} delay={(i % 2) * 120}>
                   <article className="group h-full overflow-hidden rounded-3xl border border-border bg-card transition duration-300 hover:-translate-y-1.5 hover:shadow-glow">
@@ -460,9 +460,7 @@ function Index() {
                       </div>
 
                       <h3 className="text-xl font-bold">{p.title}</h3>
-                      <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-sm">
-                        {p.desc}
-                      </p>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                       <div className="mt-5 flex flex-wrap gap-2">
                         {p.stack.map((s) => (
                           <span
@@ -511,7 +509,7 @@ function Index() {
         <section
           id="skills"
           aria-labelledby="skills-heading"
-          className="scroll-mt-24 bg-muted px-6 py-16 sm:py-24"
+          className="scroll-mt-24 bg-muted px-6 py-24"
         >
           <div className="mx-auto max-w-6xl">
             <SectionTitle
@@ -524,7 +522,7 @@ function Index() {
                 <li key={g.g}>
                   <Reveal
                     delay={(gi % 2) * 120}
-                    className="h-full rounded-3xl border border-border bg-card p-5 sm:p-7"
+                    className="h-full rounded-3xl border border-border bg-card p-7"
                   >
                     <h3 className="font-semibold">{g.g}</h3>
                     <ul className="mt-5 flex flex-wrap gap-3">
@@ -574,7 +572,7 @@ function ProjectTabs({ filter, setFilter }: { filter: string; setFilter: (f: str
       <div
         role="group"
         aria-label="Filter projects"
-        className="flex w-full max-w-full flex-wrap items-center justify-center gap-1.5 bg-muted/40 p-1.5 sm:w-fit"
+        className="flex w-full max-w-full items-center gap-1.5 overflow-x-auto overscroll-x-contain bg-muted/40 p-1.5 sm:w-fit sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {filters.map((f) => {
           const active = filter === f;
@@ -608,8 +606,8 @@ function TalkBanner() {
     >
       <div className="grid-dots absolute inset-0 opacity-50" />
       <Squiggle className="left-[45%] top-1/2 hidden text-primary-foreground/70 md:block" />
-      <Reveal className="relative mx-auto grid max-w-6xl items-end gap-6 px-6 pt-16 max-sm:pt-12 md:grid-cols-2">
-        <div className="pb-16 max-sm:pb-12">
+      <Reveal className="relative mx-auto grid max-w-6xl items-end gap-6 px-6 pt-16 md:grid-cols-2">
+        <div className="pb-16">
           <span className="mb-4 block h-3 w-3 rounded-full bg-accent" />
           <h2
             id="talk-banner-heading"
@@ -667,7 +665,7 @@ function Contact() {
   };
 
   const input =
-    "w-full rounded-xl border border-border bg-background/80 px-4 py-3.5 text-base text-foreground placeholder:text-muted-foreground/70 outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/10 sm:text-sm";
+    "w-full rounded-xl border border-border bg-background/80 px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/10";
 
   return (
     <section
@@ -675,12 +673,12 @@ function Contact() {
       aria-labelledby="contact-heading"
       className="scroll-mt-24 overflow-x-clip px-4 py-16 sm:px-6 sm:py-24"
     >
-      <div className="bg-hero relative mx-auto grid w-full min-w-0 max-w-6xl gap-10 overflow-hidden rounded-[2rem] p-5 text-primary-foreground max-sm:gap-8 sm:rounded-[2.5rem] sm:p-10 md:grid-cols-2 md:items-center lg:p-14">
+      <div className="bg-hero relative mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2rem] p-6 text-primary-foreground sm:rounded-[2.5rem] sm:p-10 md:grid-cols-2 md:items-center lg:p-14">
         {/* Background */}
         <div className="grid-dots absolute inset-0 opacity-40" />
 
         {/* Contact information */}
-        <Reveal variant="left" className="relative min-w-0">
+        <Reveal variant="left" className="relative">
           <SectionEyebrow className="text-left text-accent">Let's Connect</SectionEyebrow>
 
           <h2
@@ -730,19 +728,16 @@ function Contact() {
         </Reveal>
 
         {/* Contact form */}
-        <Reveal variant="right" delay={120} className="relative min-w-0">
+        <Reveal variant="right" delay={120} className="relative">
           <form
             onSubmit={onSubmit}
             aria-labelledby="contact-form-heading"
             aria-describedby="contact-form-instructions contact-mailto-note"
-            className="relative w-full min-w-0 space-y-4 overflow-hidden rounded-3xl border border-border/60 bg-card p-4 text-card-foreground shadow-soft sm:space-y-5 sm:p-7 md:p-8"
+            className="relative space-y-5 overflow-hidden rounded-3xl border border-border/60 bg-card p-5 text-card-foreground shadow-soft sm:p-7 md:p-8"
           >
             {/* Form heading */}
             <div className="mb-2">
-              <h3
-                id="contact-form-heading"
-                className="mt-2 text-xl font-bold tracking-tight sm:text-2xl"
-              >
+              <h3 id="contact-form-heading" className="mt-2 text-2xl font-bold tracking-tight">
                 Send me a message
               </h3>
 

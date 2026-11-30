@@ -80,7 +80,7 @@ export function WorkingProcess() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-8 sm:mt-12 sm:grid-cols-3 sm:gap-5 lg:mt-16 lg:gap-8">
+        <div className="mt-12 grid gap-12 sm:grid-cols-3 sm:gap-5 lg:mt-16 lg:gap-8">
           {processSteps.map((step, index) => {
             const Icon = step.icon;
 
