@@ -59,6 +59,7 @@ export function ThemeToggle() {
         type="button"
         variant="outline"
         size="icon"
+        aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
         onClick={toggle}
         className="size-12 rounded-full border-border bg-card text-card-foreground shadow-soft transition-transform hover:scale-105 hover:bg-secondary hover:text-secondary-foreground active:scale-95 [&_svg]:size-5"
       >
