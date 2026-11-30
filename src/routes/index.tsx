@@ -77,25 +77,12 @@ function Squiggle({ className = "" }: { className?: string }) {
   );
 }
 
-function SectionTitle({
-  eyebrow,
-  title,
-  sub,
-  headingId,
-}: {
-  eyebrow: string;
-  title: string;
-  sub?: string;
-  headingId: string;
-}) {
+function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
     <Reveal className="mx-auto mb-12 max-w-2xl text-left sm:mb-14 sm:text-center">
       <SectionEyebrow className="text-primary">{eyebrow}</SectionEyebrow>
 
-      <h2
-        id={headingId}
-        className="mt-3 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl"
-      >
+      <h2 className="mt-3 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
         {title}
       </h2>
 
@@ -116,11 +103,7 @@ function Index() {
       <SiteHeader />
       <main>
         {/* Hero */}
-        <section
-          id="home"
-          aria-labelledby="hero-heading"
-          className="bg-hero relative overflow-hidden text-primary-foreground"
-        >
+        <section id="home" className="bg-hero relative overflow-hidden text-primary-foreground">
           {/* Dot grid with radial vignette mask so edges dissolve softly */}
           <div
             aria-hidden="true"
@@ -142,8 +125,8 @@ function Index() {
 
           <div className="relative mx-auto grid max-w-6xl items-end gap-12 px-6 pt-32 md:pt-36 lg:grid-cols-[1.18fr_0.82fr]">
             {/* Left Column: Copy & CTAs */}
-            <div className="animate-rise pb-10 md:pb-16 lg:pb-20">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] shadow-sm backdrop-blur-md sm:text-[13px]">
+            <div className="animate-rise pb-16 md:pb-28">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1.5 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.08em] shadow-sm backdrop-blur-md sm:gap-2.5 sm:px-4 sm:text-[13px] sm:tracking-[0.14em]">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
@@ -151,12 +134,9 @@ function Index() {
                 Available for new opportunities
               </div>
 
-              <h1
-                id="hero-heading"
-                className="mt-6 text-balance font-display text-[clamp(1.85rem,6.4vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.03em] sm:mt-7 sm:text-[clamp(2.5rem,6.6vw,4.5rem)] sm:leading-[1.05] sm:tracking-[-0.035em] lg:text-[clamp(2.75rem,4.4vw,3.50rem)] lg:leading-[1.07]"
-              >
-                <span className="block">Full-Stack Developer</span>
-                <span className="block">
+              <h1 className="mt-6 font-display text-[clamp(1.55rem,7vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.03em] sm:mt-7 sm:text-[clamp(2.5rem,6.6vw,4.5rem)] sm:leading-[1.05] sm:tracking-[-0.035em] lg:text-[clamp(2.75rem,4.4vw,3.50rem)] lg:leading-[1.07]">
+                <span className="block whitespace-nowrap">Full-Stack Developer</span>
+                <span className="block whitespace-nowrap">
                   &amp; <span className="text-brand-gradient">Computer Engineer</span>
                 </span>
               </h1>
@@ -173,7 +153,7 @@ function Index() {
                 <Link
                   to="/"
                   hash="projects"
-                  className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-accent-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+                  className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-accent-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow"
                 >
                   View my work
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -183,7 +163,7 @@ function Index() {
                 <Link
                   to="/"
                   hash="contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-7 py-3.5 text-base font-semibold backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-foreground/60 hover:bg-primary-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-7 py-3.5 text-base font-semibold backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-foreground/60 hover:bg-primary-foreground hover:text-primary"
                 >
                   <Mail className="h-4 w-4" />
                   Let&apos;s talk
@@ -250,11 +230,7 @@ function Index() {
         </section>
 
         {/* About */}
-        <section
-          id="about"
-          aria-labelledby="about-heading"
-          className="scroll-mt-24 overflow-x-clip px-6 py-24"
-        >
+        <section id="about" className="scroll-mt-24 overflow-x-clip px-6 py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2">
             <Reveal variant="left" className="relative mx-auto w-full max-w-md">
               <div
@@ -302,19 +278,15 @@ function Index() {
             </Reveal>
             <Reveal variant="right" delay={120}>
               <SectionEyebrow className="text-left text-primary">About me</SectionEyebrow>
-              <h2
-                id="about-heading"
-                className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl"
-              >
+              <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
                 Engineering solutions, not just <span className="text-primary">screens</span>
               </h2>
-              <p className="mt-6 text-sm leading-7 text-muted-foreground sm:text-base">
-                I&apos;m a <span className="font-semibold text-foreground">software developer</span>{" "}
-                with practical{" "}
-                <span className="font-semibold text-foreground">full-stack experience</span>{" "}
-                building real products for organizations, from corporate websites to university
-                management systems. I focus on reliable digital solutions through scalable
-                architecture, maintainable code, and modern web technologies.
+              <p className="mt-6 text-muted-foreground">
+                I'm a <span className="font-semibold">software developer</span> with practical
+                practical<span className="font-semibold"> full-stack experience </span>
+                building real products for real organisations, from corporate websites to university
+                management systems. I care about reliable digital solutions: scalable architecture,
+                maintainable code and modern web technologies.
               </p>
               <div className="mt-8 space-y-4">
                 <div className="flex gap-4 rounded-2xl border border-accent/40 bg-accent/10 p-5">
@@ -366,22 +338,11 @@ function Index() {
         </section>
 
         {/* Services */}
-        <section
-          id="services"
-          aria-labelledby="services-heading"
-          className="relative scroll-mt-24 overflow-hidden px-6 py-24"
-        >
+        <section id="services" className="relative scroll-mt-24 overflow-hidden px-6 py-24">
           <Squiggle className="right-[10%] top-12 text-primary" />
-          <span
-            aria-hidden="true"
-            className="absolute left-[8%] top-10 h-10 w-10 rounded-full border-4 border-accent/60"
-          />
+          <span className="absolute left-[8%] top-10 h-10 w-10 rounded-full border-4 border-accent/60" />
           <div className="mx-auto max-w-6xl">
-            <SectionTitle
-              eyebrow="What I Do"
-              title="What I Can Do for You"
-              headingId="services-heading"
-            />
+            <SectionTitle eyebrow="Services" title="What I can do for you" />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {SERVICES.map(({ I, t, d }, i) => (
                 <Reveal key={t} variant="zoom" delay={i * 100}>
@@ -409,16 +370,14 @@ function Index() {
         {/* Projects */}
         <section
           id="projects"
-          aria-labelledby="projects-heading"
           className="relative scroll-mt-24 overflow-hidden bg-muted px-6 py-24"
         >
           <Squiggle className="right-[12%] top-16 text-foreground/70" />
           <div className="mx-auto max-w-6xl">
             <SectionTitle
-              eyebrow="My Work"
+              eyebrow="Portfolio"
               title="Selected Projects"
               sub="Real products built for businesses, institutions and readers."
-              headingId="projects-heading"
             />
             <ProjectTabs filter={filter} setFilter={setFilter} />
             <div className="grid gap-8 md:grid-cols-2">
@@ -477,7 +436,7 @@ function Index() {
                             href={p.live}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow"
                           >
                             Live Demo <ExternalLink className="h-4 w-4" />
                           </a>
@@ -491,7 +450,7 @@ function Index() {
                             href={p.repo}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary"
                           >
                             <Github className="h-4 w-4" /> GitHub
                           </a>
@@ -506,52 +465,43 @@ function Index() {
         </section>
 
         {/* Skills */}
-        <section
-          id="skills"
-          aria-labelledby="skills-heading"
-          className="scroll-mt-24 bg-muted px-6 py-24"
-        >
+        <section id="skills" className="scroll-mt-24 bg-muted px-6 py-24">
           <div className="mx-auto max-w-6xl">
-            <SectionTitle
-              eyebrow="My Toolkit"
-              title="Technologies I Work With"
-              headingId="skills-heading"
-            />
-            <ul className="grid gap-6 md:grid-cols-2">
+            <SectionTitle eyebrow="Toolkit" title="Technical Skills & Technologies" />
+            <div className="grid gap-6 md:grid-cols-2">
               {SKILLS.map((g, gi) => (
-                <li key={g.g}>
-                  <Reveal
-                    delay={(gi % 2) * 120}
-                    className="h-full rounded-3xl border border-border bg-card p-7"
-                  >
-                    <h3 className="font-semibold">{g.g}</h3>
-                    <ul className="mt-5 flex flex-wrap gap-3">
-                      {g.items.map(([name, slug]) => (
-                        <li
-                          key={name}
-                          className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2 text-sm font-medium transition hover:-translate-y-0.5 hover:border-primary hover:text-primary"
-                        >
-                          {slug ? (
-                            <img
-                              src={`https://cdn.simpleicons.org/${slug}`}
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                              width={16}
-                              height={16}
-                              className="h-4 w-4"
-                            />
-                          ) : (
-                            <Server className="h-4 w-4 text-primary" />
-                          )}
-                          {name}
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
-                </li>
+                <Reveal
+                  key={g.g}
+                  delay={(gi % 2) * 120}
+                  className="rounded-3xl border border-border bg-card p-7"
+                >
+                  <h3 className="font-semibold">{g.g}</h3>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {g.items.map(([name, slug]) => (
+                      <span
+                        key={name}
+                        className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2 text-sm font-medium transition hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+                      >
+                        {slug ? (
+                          <img
+                            src={`https://cdn.simpleicons.org/${slug}`}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            width={16}
+                            height={16}
+                            className="h-4 w-4"
+                          />
+                        ) : (
+                          <Server className="h-4 w-4 text-primary" />
+                        )}
+                        {name}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
@@ -569,11 +519,7 @@ function ProjectTabs({ filter, setFilter }: { filter: string; setFilter: (f: str
 
   return (
     <div className="-mt-6 mb-10 flex justify-center">
-      <div
-        role="group"
-        aria-label="Filter projects"
-        className="flex w-full max-w-full items-center gap-1.5 overflow-x-auto overscroll-x-contain bg-muted/40 p-1.5 sm:w-fit sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
+      <div className="flex w-full max-w-full items-center gap-1.5 overflow-x-auto bg-muted/40 p-1.5 sm:w-fit sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {filters.map((f) => {
           const active = filter === f;
 
@@ -600,19 +546,13 @@ function ProjectTabs({ filter, setFilter }: { filter: string; setFilter: (f: str
 
 function TalkBanner() {
   return (
-    <section
-      aria-labelledby="talk-banner-heading"
-      className="bg-hero relative overflow-hidden text-primary-foreground"
-    >
+    <section className="bg-hero relative overflow-hidden text-primary-foreground">
       <div className="grid-dots absolute inset-0 opacity-50" />
       <Squiggle className="left-[45%] top-1/2 hidden text-primary-foreground/70 md:block" />
       <Reveal className="relative mx-auto grid max-w-6xl items-end gap-6 px-6 pt-16 md:grid-cols-2">
         <div className="pb-16">
           <span className="mb-4 block h-3 w-3 rounded-full bg-accent" />
-          <h2
-            id="talk-banner-heading"
-            className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl"
-          >
+          <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
             Got a project?
             <br />
             Let's talk
@@ -625,7 +565,7 @@ function TalkBanner() {
             <Link
               to="/"
               hash="contact"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-accent-foreground transition hover:-translate-y-0.5 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-accent-foreground transition hover:-translate-y-0.5 active:scale-[0.97] sm:w-auto"
             >
               Contact me
               <ArrowRight className="h-4 w-4" />
@@ -634,7 +574,7 @@ function TalkBanner() {
             <a
               href="/mohammed-resume.pdf"
               download="mohammed-resume.pdf"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-7 py-3.5 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary-foreground hover:text-primary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-7 py-3.5 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary-foreground hover:text-primary active:scale-[0.97] sm:w-auto"
             >
               <Download className="h-4 w-4" />
               Download CV
@@ -668,23 +608,16 @@ function Contact() {
     "w-full rounded-xl border border-border bg-background/80 px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/10";
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="scroll-mt-24 overflow-x-clip px-4 py-16 sm:px-6 sm:py-24"
-    >
+    <section id="contact" className="scroll-mt-24 overflow-x-clip px-4 py-16 sm:px-6 sm:py-24">
       <div className="bg-hero relative mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2rem] p-6 text-primary-foreground sm:rounded-[2.5rem] sm:p-10 md:grid-cols-2 md:items-center lg:p-14">
         {/* Background */}
         <div className="grid-dots absolute inset-0 opacity-40" />
 
         {/* Contact information */}
         <Reveal variant="left" className="relative">
-          <SectionEyebrow className="text-left text-accent">Let's Connect</SectionEyebrow>
+          <SectionEyebrow className="text-left text-accent">Contact</SectionEyebrow>
 
-          <h2
-            id="contact-heading"
-            className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl"
-          >
+          <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
             Let's Create Something Amazing!
           </h2>
 
@@ -712,7 +645,7 @@ function Contact() {
                   href={h}
                   target={h.startsWith("mailto:") || h.startsWith("tel:") ? undefined : "_blank"}
                   rel={h.startsWith("mailto:") || h.startsWith("tel:") ? undefined : "noreferrer"}
-                  className="group flex min-w-0 items-center gap-3 font-medium transition-colors duration-300 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+                  className="group flex min-w-0 items-center gap-3 font-medium transition-colors duration-300 hover:text-accent"
                 >
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-primary-foreground/10 bg-primary-foreground/10 transition-all duration-300 group-hover:border-accent/40 group-hover:bg-accent/15">
                     <I className="h-5 w-5" />
@@ -731,20 +664,13 @@ function Contact() {
         <Reveal variant="right" delay={120} className="relative">
           <form
             onSubmit={onSubmit}
-            aria-labelledby="contact-form-heading"
-            aria-describedby="contact-form-instructions contact-mailto-note"
             className="relative space-y-5 overflow-hidden rounded-3xl border border-border/60 bg-card p-5 text-card-foreground shadow-soft sm:p-7 md:p-8"
           >
             {/* Form heading */}
             <div className="mb-2">
-              <h3 id="contact-form-heading" className="mt-2 text-2xl font-bold tracking-tight">
-                Send me a message
-              </h3>
+              <h3 className="mt-2 text-2xl font-bold tracking-tight">Send me a message</h3>
 
-              <p
-                id="contact-form-instructions"
-                className="mt-2 text-sm leading-relaxed text-muted-foreground"
-              >
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Fill out the form below and let's discuss your next project.
               </p>
             </div>
@@ -762,7 +688,7 @@ function Contact() {
                 placeholder="John Doe"
                 className={input}
                 value={form.name}
-                onChange={(e) => setForm((current) => ({ ...current, name: e.target.value }))}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
             </div>
 
@@ -780,7 +706,7 @@ function Contact() {
                 placeholder="you@example.com"
                 className={input}
                 value={form.email}
-                onChange={(e) => setForm((current) => ({ ...current, email: e.target.value }))}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
             </div>
 
@@ -797,23 +723,20 @@ function Contact() {
                 placeholder="Tell me about your project, goals, or ideas..."
                 className={`${input} min-h-36 resize-y`}
                 value={form.message}
-                onChange={(e) => setForm((current) => ({ ...current, message: e.target.value }))}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
               />
             </div>
 
             {/* Submit */}
             <Button
               type="submit"
-              className="group h-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-accent-foreground transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="group h-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-accent-foreground transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               Send message
               <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Button>
 
-            <p
-              id="contact-mailto-note"
-              className="text-center text-xs leading-relaxed text-muted-foreground"
-            >
+            <p className="text-center text-xs leading-relaxed text-muted-foreground">
               Your message will open in your email application.
             </p>
           </form>
