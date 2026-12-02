@@ -19,7 +19,7 @@ const processSteps = [
   },
   {
     number: "03",
-    title: "Grow Your Business",
+    title: "Build & Launch",
     description:
       "I build, test and launch a polished solution that is reliable, scalable and ready to grow.",
     icon: ChartNoAxesCombined,
@@ -72,8 +72,8 @@ export function WorkingProcess() {
 
       <div className="relative mx-auto max-w-6xl">
         <Reveal variant="right" delay={120}>
-          <div className="max-w-2xl lg:mx-auto lg:text-center">
-            <SectionEyebrow className="text-left text-primary">Process</SectionEyebrow>
+          <div className="max-w-2xl sm:mx-auto sm:text-center lg:mx-auto lg:text-center">
+            <SectionEyebrow className="text-primary sm:text-center">Process</SectionEyebrow>
             <h2 className="mt-3 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
               My Working Process
             </h2>
@@ -88,7 +88,7 @@ export function WorkingProcess() {
               <Reveal key={step.number} variant="up" delay={index * 120} className="h-full">
                 <article className="group relative flex h-full flex-col items-center text-center">
                   {index < processSteps.length - 1 && (
-                    <CurvedArrow className="absolute -right-[40%] top-12 hidden w-40 text-accent sm:block lg:-right-[42%] lg:w-44" />
+                    <CurvedArrow className="absolute -right-[40%] top-12 hidden w-40 text-accent md:block lg:-right-[42%] lg:w-44" />
                   )}
 
                   <div className="grid h-28 w-28 place-items-center rounded-full border border-dashed border-primary/45 p-2">

@@ -103,127 +103,100 @@ function Index() {
       <SiteHeader />
       <main>
         {/* Hero */}
-        <section id="home" className="bg-hero relative overflow-hidden text-primary-foreground">
-          {/* Dot grid with radial vignette mask so edges dissolve softly */}
+        <section
+          id="home"
+          className="bg-hero relative isolate overflow-hidden text-primary-foreground"
+        >
+          {/* Background effects */}
           <div
             aria-hidden="true"
-            className="grid-dots pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_85%_80%_at_50%_35%,#000_55%,transparent_100%)]"
-          />
-
-          {/* Ambient atmospheric glow behind portrait */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 top-16 h-[28rem] w-[28rem] rounded-full bg-primary-glow/30 blur-3xl"
+            className="grid-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_90%_80%_at_70%_35%,#000_40%,transparent_100%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
+            className="pointer-events-none absolute -right-28 top-20 size-[26rem] rounded-full bg-primary-glow/25 blur-3xl"
           />
 
-          <Squiggle className="right-[8%] top-28 hidden text-primary-foreground/70 md:block" />
-          <Squiggle className="left-[42%] top-40 hidden text-primary-foreground/45 md:block" />
+          <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-14 pt-28 sm:px-8 sm:pt-32 lg:min-h-[40rem] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-28">
+            {/* Content */}
+            <div className="animate-rise min-w-0 max-w-2xl">
+              {/* Availability */}
+              <span className="availability-badge inline-flex items-center gap-2 rounded-full border border-primary-foreground/30  px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground xl:text-xs">
+                <span
+                  aria-hidden="true"
+                  className="availability-indicator size-2.5 rounded-full bg-accent"
+                />
+                Open to Junior Developer Roles
+              </span>
 
-          <div className="relative mx-auto grid max-w-6xl items-end gap-12 px-6 pt-32 md:pt-36 lg:grid-cols-[1.18fr_0.82fr]">
-            {/* Left Column: Copy & CTAs */}
-            <div className="animate-rise pb-16 md:pb-28">
-              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1.5 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.08em] shadow-sm backdrop-blur-md sm:gap-2.5 sm:px-4 sm:text-[13px] sm:tracking-[0.14em]">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                Available for new opportunities
-              </div>
-
-              <h1 className="mt-6 font-display text-[clamp(1.55rem,7vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.03em] sm:mt-7 sm:text-[clamp(2.5rem,6.6vw,4.5rem)] sm:leading-[1.05] sm:tracking-[-0.035em] lg:text-[clamp(2.75rem,4.4vw,3.50rem)] lg:leading-[1.07]">
-                <span className="block whitespace-nowrap">Full-Stack Developer</span>
-                <span className="block whitespace-nowrap">
-                  &amp; <span className="text-brand-gradient">Computer Engineer</span>
+              {/* Heading */}
+              <h1 className="mt-5 font-display text-[clamp(1.85rem,8vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
+                Hi, I'm Mohammed
+                <span className="block text-brand-gradient">
+                  Junior <span className="whitespace-nowrap">Full-Stack</span> Developer.
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-primary-foreground/80 md:text-lg">
-                Hi, I&apos;m{" "}
-                <span className="font-semibold text-primary-foreground">Mohammed Hasen</span>. I
-                turn real-world operational challenges into efficient, scalable, and user-friendly
-                solutions from databases and APIs to the last pixel of the interface.
+              {/* Description */}
+              <p className="mt-5 max-w-xl text-base leading-7 text-primary-foreground/75 lg:text-lg">
+                I design and build complete web apps, from clean, responsive interfaces to secure
+                APIs and databases, and I'm ready to contribute to a real team.
               </p>
 
-              {/* Primary & Secondary Actions */}
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+              {/* Buttons */}
+              <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
                 <Link
                   to="/"
                   hash="projects"
-                  className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-accent-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-4 py-3 text-sm font-bold text-accent-foreground shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-glow sm:px-7 sm:text-base"
                 >
-                  View my work
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                  View Projects
+                  <ArrowRight className="hidden size-4 transition-transform duration-300 group-hover:translate-x-1 sm:block" />
                 </Link>
 
-                <Link
-                  to="/"
-                  hash="contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/10 px-7 py-3.5 text-base font-semibold backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-foreground/60 hover:bg-primary-foreground hover:text-primary"
+                <a
+                  href="/mohammed-resume.pdf"
+                  download="mohammed-resume.pdf"
+                  aria-label="Download my CV"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/[0.06] px-4 py-3 text-sm font-semibold transition duration-300 hover:border-primary-foreground/50 hover:bg-primary-foreground/10 sm:px-6 sm:text-base"
                 >
-                  <Mail className="h-4 w-4" />
-                  Let&apos;s talk
-                </Link>
+                  <Download className="size-4 shrink-0" />
+                  Download CV
+                </a>
               </div>
 
-              {/* Trust / Availability Micro-bar */}
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-primary-foreground/15 pt-5 text-sm text-primary-foreground/75">
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-4 w-4 shrink-0 text-accent" />
-                  Freelance &amp; Full-time
+              {/* Stack */}
+              <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-primary-foreground/15 pt-5">
+                <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary-foreground/55 sm:text-xs">
+                  Core Stack
                 </span>
-                <span className="hidden h-1 w-1 rounded-full bg-primary-foreground/30 sm:inline-block" />
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-4 w-4 shrink-0 text-accent" />
-                  End-to-End Architecture
-                </span>
+                {["React", "TypeScript", "Node.js", "Laravel", "MySQL"].map((technology) => (
+                  <span
+                    key={technology}
+                    className="rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-1.5 text-[11px] font-medium text-primary-foreground/85 sm:text-xs"
+                  >
+                    {technology}
+                  </span>
+                ))}
               </div>
             </div>
 
-            {/* Right Column: Portrait & Floating Bento Badges */}
-            <div className="relative mx-auto flex w-full max-w-md justify-center lg:max-w-none">
-              {/* Arch Backdrop with subtle inner highlight */}
-              <div
-                aria-hidden="true"
-                className="animate-fade-soft absolute bottom-0 h-[76%] w-[88%] rounded-t-full bg-gradient-to-b from-accent via-accent to-accent/85 shadow-glow ring-1 ring-white/25"
-              />
-
-              <img
-                src={heroProfile}
-                alt="Mohammed Hasen"
-                width={600}
-                height={800}
-                fetchPriority="high"
-                decoding="async"
-                className="animate-rise-in relative z-10 w-full object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.28)] [animation-delay:150ms]"
-              />
-
-              {/* Floating Metric Card */}
-              <div className="glass animate-float absolute right-0 top-10 z-20 rounded-2xl border border-white/25 px-4 py-3 text-foreground shadow-soft backdrop-blur-xl transition-transform duration-300 hover:scale-105 sm:right-2 sm:top-16 md:right-0">
-                <div className="flex items-baseline gap-1">
-                  <p className="font-display text-2xl font-extrabold tracking-tight text-primary">
-                    4+
-                  </p>
-                  <span className="inline-block size-1.5 rounded-full bg-accent" />
-                </div>
-                <p className="text-xs font-medium text-muted-foreground">Projects built</p>
-              </div>
-
-              {/* Floating Stack Card */}
-              <div className="glass animate-float absolute bottom-12 left-0 z-20 rounded-2xl border border-white/25 px-4 py-3 text-foreground shadow-soft backdrop-blur-xl transition-transform duration-300 hover:scale-105 sm:bottom-16 [animation-delay:1.5s]">
-                <p className="flex items-center gap-2 text-sm font-semibold">
-                  <span className="grid size-6 place-items-center rounded-lg bg-primary/15 text-primary">
-                    <Code2 className="h-3.5 w-3.5" />
-                  </span>
-                  Full-Stack
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-muted-foreground">
-                  React · Node · Next
-                </p>
+            {/* Photo (single version, all screens) */}
+            <div className="relative mx-auto w-full max-w-[16rem] sm:max-w-[20rem] lg:max-w-[26rem]">
+              <div className="relative isolate overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-5 bottom-0 h-[76%] rounded-t-full bg-gradient-to-b from-accent/90 to-primary/40"
+                />
+                <img
+                  src={heroProfile}
+                  alt="Mohammed Hasen, Junior Full-Stack Developer"
+                  width={600}
+                  height={800}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="relative z-10 mx-auto block max-h-[30rem] w-full object-contain object-bottom"
+                />
               </div>
             </div>
           </div>
@@ -282,56 +255,108 @@ function Index() {
                 Engineering solutions, not just <span className="text-primary">screens</span>
               </h2>
               <p className="mt-6 text-muted-foreground">
-                I'm a <span className="font-semibold">software developer</span> with practical
-                practical<span className="font-semibold"> full-stack experience </span>
-                building real products for real organisations, from corporate websites to university
-                management systems. I care about reliable digital solutions: scalable architecture,
-                maintainable code and modern web technologies.
+                I'm a <strong>full-stack developer</strong> and Computer Science graduate from
+                <strong> Bule Hora University</strong>. I build responsive, scalable web
+                applications using <strong>React.js</strong>, <strong>Next.js</strong>,{" "}
+                <strong>Node.js</strong>,<strong> Laravel</strong>, <strong>TypeScript</strong>, and
+                modern database technologies. From corporate websites to university management
+                systems, I create practical solutions with <strong>clean architecture</strong> and{" "}
+                <strong>intuitive user experiences</strong>.
               </p>
-              <div className="mt-8 space-y-4">
-                <div className="flex gap-4 rounded-2xl border border-accent/40 bg-accent/10 p-5">
-                  <GraduationCap className="h-6 w-6 shrink-0 text-primary" />
-                  <div>
-                    <p className="font-semibold">B.Sc. in Computer Science and Engineering</p>
-                    <p className="flex items-center gap-1 text-sm text-muted-foreground">
-                      <MapPin className="h-3.5 w-3.5" /> Bule Hora University, Ethiopia
-                    </p>
-                  </div>
+              <div className="mt-8">
+                <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+                  Educational journey
+                </p>
+                <div className="relative ml-5 space-y-4 border-l border-primary/20 pl-7">
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
+                    {...(shouldReduceMotion ? {} : { whileInView: { opacity: 1, x: 0 } })}
+                    viewport={{ once: true, amount: 0.35 }}
+                    transition={{ duration: 0.55, ease: "easeOut" }}
+                    className="relative"
+                  >
+                    <motion.span
+                      initial={shouldReduceMotion ? false : { scale: 0 }}
+                      {...(shouldReduceMotion ? {} : { whileInView: { scale: 1 } })}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.12, type: "spring", stiffness: 260, damping: 18 }}
+                      className="absolute -left-[46px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-primary text-primary-foreground shadow-[0_0_24px_color-mix(in_oklab,var(--primary)_35%,transparent)]"
+                    >
+                      <GraduationCap className="h-4 w-4" />
+                    </motion.span>
+                    <div className="group rounded-2xl border border-accent/40 bg-accent/10 p-5 transition duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_45px_-28px_color-mix(in_oklab,var(--primary)_65%,transparent)]">
+                      <div className="mb-3 flex items-center justify-between gap-3">
+                        <span className="rounded-full border border-primary/15 bg-background/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                          Degree
+                        </span>
+                        <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_color-mix(in_oklab,var(--accent)_70%,transparent)]" />
+                      </div>
+                      <p className="font-semibold">B.Sc. in Computer Science and Engineering</p>
+                      <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
+                        <MapPin className="h-3.5 w-3.5" /> Bule Hora University, Ethiopia
+                      </p>
+                    </div>
+                  </motion.div>
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
+                    {...(shouldReduceMotion ? {} : { whileInView: { opacity: 1, x: 0 } })}
+                    viewport={{ once: true, amount: 0.35 }}
+                    transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
+                    className="relative"
+                  >
+                    <motion.span
+                      initial={shouldReduceMotion ? false : { scale: 0 }}
+                      {...(shouldReduceMotion ? {} : { whileInView: { scale: 1 } })}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.24, type: "spring", stiffness: 260, damping: 18 }}
+                      className="absolute -left-[46px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-accent text-accent-foreground"
+                    >
+                      <Layers className="h-4 w-4" />
+                    </motion.span>
+                    <div className="group rounded-2xl border border-primary/25 bg-secondary p-5 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_45px_-28px_color-mix(in_oklab,var(--primary)_55%,transparent)]">
+                      <div className="mb-3 flex items-center justify-between gap-3">
+                        <span className="rounded-full border border-primary/15 bg-background/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                          Continuous learning
+                        </span>
+                        <motion.span
+                          animate={shouldReduceMotion ? false : { opacity: [0.45, 1, 0.45] }}
+                          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                          className="h-2 w-2 rounded-full bg-primary"
+                        />
+                      </div>
+                      <p className="font-semibold">Turning knowledge into practical solutions</p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        Growing through real-world projects, scalable architecture, and modern
+                        full-stack development.
+                      </p>
+                    </div>
+                  </motion.div>
                 </div>
-                <div className="flex gap-4 rounded-2xl border border-primary/25 bg-secondary p-5">
-                  <Layers className="h-6 w-6 shrink-0 text-accent" />
-                  <div>
-                    <p className="font-semibold">Practical full-stack development</p>
-                    <p className="text-sm text-muted-foreground">
-                      Interest in scalable architecture and maintainable code.
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-10 max-w-xl border-t border-border pt-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-                    Working daily with
-                  </p>
-                  <ul className="mt-4 flex flex-wrap items-center gap-2.5">
-                    {ABOUT_STACK.map(({ name, slug }) => (
-                      <li
-                        key={name}
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-card-foreground transition hover:border-primary/40 hover:bg-primary/5"
-                      >
-                        {slug ? (
-                          <img
-                            src={`https://cdn.simpleicons.org/${slug}`}
-                            alt=""
-                            loading="lazy"
-                            width={16}
-                            height={16}
-                            className="h-4 w-4"
-                          />
-                        ) : null}
-                        {name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              </div>
+              <div className="mt-10 max-w-xl border-t border-border pt-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+                  Working daily with
+                </p>
+                <ul className="mt-4 flex flex-wrap items-center gap-2.5">
+                  {ABOUT_STACK.map(({ name, slug }) => (
+                    <li
+                      key={name}
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-card-foreground transition hover:border-primary/40 hover:bg-primary/5"
+                    >
+                      {slug ? (
+                        <img
+                          src={`https://cdn.simpleicons.org/${slug}`}
+                          alt=""
+                          loading="lazy"
+                          width={16}
+                          height={16}
+                          className="h-4 w-4"
+                        />
+                      ) : null}
+                      {name}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Reveal>
           </div>
@@ -339,8 +364,8 @@ function Index() {
 
         {/* Services */}
         <section id="services" className="relative scroll-mt-24 overflow-hidden px-6 py-24">
-          <Squiggle className="right-[10%] top-12 text-primary" />
-          <span className="absolute left-[8%] top-10 h-10 w-10 rounded-full border-4 border-accent/60" />
+          <Squiggle className="right-[10%] top-12 hidden text-primary sm:block" />
+          <span className="absolute left-[8%] top-10 hidden h-10 w-10 rounded-full border-4 border-accent/60 sm:block" />
           <div className="mx-auto max-w-6xl">
             <SectionTitle eyebrow="Services" title="What I can do for you" />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -467,7 +492,7 @@ function Index() {
         {/* Skills */}
         <section id="skills" className="scroll-mt-24 bg-muted px-6 py-24">
           <div className="mx-auto max-w-6xl">
-            <SectionTitle eyebrow="Toolkit" title="Technical Skills & Technologies" />
+            <SectionTitle eyebrow="Toolkit" title="Technologies I have Used" />
             <div className="grid gap-6 md:grid-cols-2">
               {SKILLS.map((g, gi) => (
                 <Reveal
@@ -504,7 +529,6 @@ function Index() {
             </div>
           </div>
         </section>
-
         <WorkingProcess />
         <TalkBanner />
         <Contact />
@@ -519,7 +543,7 @@ function ProjectTabs({ filter, setFilter }: { filter: string; setFilter: (f: str
 
   return (
     <div className="-mt-6 mb-10 flex justify-center">
-      <div className="flex w-full max-w-full items-center gap-1.5 overflow-x-auto bg-muted/40 p-1.5 sm:w-fit sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex w-full max-w-full items-center gap-1.5 overflow-x-auto rounded-2xl border border-border p-1.5 sm:w-fit sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {filters.map((f) => {
           const active = filter === f;
 
@@ -550,7 +574,7 @@ function TalkBanner() {
       <div className="grid-dots absolute inset-0 opacity-50" />
       <Squiggle className="left-[45%] top-1/2 hidden text-primary-foreground/70 md:block" />
       <Reveal className="relative mx-auto grid max-w-6xl items-end gap-6 px-6 pt-16 md:grid-cols-2">
-        <div className="pb-16">
+        <div className="pb-10 sm:pb-16">
           <span className="mb-4 block h-3 w-3 rounded-full bg-accent" />
           <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
             Got a project?
@@ -565,7 +589,7 @@ function TalkBanner() {
             <Link
               to="/"
               hash="contact"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-accent-foreground transition hover:-translate-y-0.5 active:scale-[0.97] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground transition hover:-translate-y-0.5 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5"
             >
               Contact me
               <ArrowRight className="h-4 w-4" />
@@ -574,7 +598,7 @@ function TalkBanner() {
             <a
               href="/mohammed-resume.pdf"
               download="mohammed-resume.pdf"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-7 py-3.5 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary-foreground hover:text-primary active:scale-[0.97] sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-6 py-3 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary-foreground hover:text-primary active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5"
             >
               <Download className="h-4 w-4" />
               Download CV

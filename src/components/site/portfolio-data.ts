@@ -1,4 +1,4 @@
-import { FileText, Layers, Palette, Server } from "lucide-react";
+import { Layers, Palette, Server, Zap } from "lucide-react";
 
 export const ABOUT_STACK: { name: string; slug: string | null }[] = [
   { name: "React.js", slug: "react" },
@@ -17,7 +17,7 @@ export const PROJECTS = [
     status: "Completed",
     img: "https://i.postimg.cc/JnS2b2nc/ybp.png",
     live: "https://ybp-website-mohe.vercel.app/",
-    repo: "https://github.com/mohe-12",
+    repo: "https://github.com/mohe-12/ybp-website",
     desc: "A responsive corporate website developed for a petroleum company in Bale Robe, Ethiopia. The platform presents the company's professional identity, services, and business information through a modern and accessible web experience.",
     stack: ["Next.js", "React.js", "Tailwind CSS", "Vercel"],
   },
@@ -27,7 +27,7 @@ export const PROJECTS = [
     category: "Full-Stack",
     status: "In Progress",
     img: "https://i.postimg.cc/gcK1nmFf/ems.png",
-    repo: "https://github.com/mohe-12",
+    repo: "https://github.com/mohe-12/employee-management-system",
     desc: "A full-stack employee management platform developed for Bule Hora University to centralize staff administration, attendance tracking, leave workflows, departmental operations, and role-based user management.",
     stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
   },
@@ -37,7 +37,7 @@ export const PROJECTS = [
     category: "Full-Stack",
     status: "In Progress",
     img: "https://i.postimg.cc/W4rHjP7R/mozi.png",
-    repo: "https://github.com/mohe-12",
+    repo: "https://github.com/mohe-12/moziblog",
     desc: "A multi-category content publishing platform designed to organize and present articles across technology, sports, and business. The project combines a modern frontend experience with a Laravel-powered backend.",
     stack: ["Next.js", "TypeScript", "Laravel", "PHP", "MySQL"],
   },
@@ -48,7 +48,7 @@ export const PROJECTS = [
     status: "Completed",
     img: "https://i.postimg.cc/YCNS878j/portfolio-(2).png",
     live: "https://mohammedhasen-new-portfolio.vercel.app/",
-    repo: "https://github.com/mohe-12",
+    repo: "https://github.com/mohe-12/portfolio",
     desc: "A responsive personal portfolio platform developed to present professional experience, technical capabilities, software projects, and career-related information through a refined digital identity.",
     stack: ["React.js", "Next.js", "Tailwind CSS"],
   },
@@ -82,9 +82,9 @@ export const SERVICES = [
     d: "Wireframes, prototypes and pixel-tidy interfaces that work on every screen.",
   },
   {
-    I: FileText,
-    t: "CV & Resume Preparation",
-    d: "Clear, well-structured CVs that present your experience with confidence.",
+    I: Zap,
+    t: "Performance & Optimisation",
+    d: "Audits, bundle tuning and caching strategies that make applications noticeably faster.",
   },
 ];
 

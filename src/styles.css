@@ -214,6 +214,16 @@ h4 {
     transform: translateY(-12px);
   }
 }
+@keyframes availability-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
 @keyframes rise {
   from {
     opacity: 0;
@@ -253,6 +263,25 @@ h4 {
 }
 @utility animate-rise-in {
   animation: rise-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.availability-badge {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+.availability-indicator {
+  position: relative;
+  flex: none;
+}
+.availability-indicator::after {
+  position: absolute;
+  inset: -3px;
+  border: 1px solid color-mix(in oklab, var(--accent) 75%, transparent);
+  border-radius: inherit;
+  content: "";
+  animation: availability-pulse 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
 }
 
 /* Scroll reveal: hidden until the element enters the viewport (see Reveal.tsx). */
