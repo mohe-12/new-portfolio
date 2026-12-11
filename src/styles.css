@@ -64,6 +64,7 @@
   --color-chart-5: var(--chart-5);
   --color-primary-glow: var(--primary-glow);
   --font-display: "Sora", ui-sans-serif, sans-serif;
+  --font-name: "Outfit", "Sora", ui-sans-serif, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);

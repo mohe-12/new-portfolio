@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   Code2,
   Download,
   ExternalLink,
@@ -28,6 +27,9 @@ import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 import { ABOUT_STACK, PROJECTS, SERVICES, SKILLS } from "@/components/site/portfolio-data";
 const heroProfile = "/hero-profile.webp";
 const aboutProfile = "/about-picture.webp";
+
+// Display typeface used only for the name in the hero
+const NAME_FONT = '"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif';
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,6 +56,12 @@ export const Route = createFileRoute("/")({
         href: heroProfile,
         type: "image/webp",
         fetchPriority: "high",
+      },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap",
       },
     ],
   }),
@@ -103,52 +111,76 @@ function Index() {
       <SiteHeader />
       <main>
         {/* Hero */}
-        <section id="home" className="hero-section relative isolate overflow-hidden text-white">
-          {/* Background glow */}
+        <section
+          id="home"
+          className="hero-section relative isolate overflow-hidden text-white min-h-[100svh] md:min-h-0"
+        >
+          {/* Background decoration */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-32 top-12 size-[34rem] rounded-full bg-white/10 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-28 size-[28rem] rounded-full border border-white/10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-44 -left-32 size-[32rem] rounded-full bg-[#67B4DC]/10 blur-3xl"
           />
 
-          <div className="hero-grid relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 md:grid-cols-[1.08fr_0.92fr] md:gap-8 lg:min-h-[44rem] lg:gap-16 lg:py-28">
-            {/* Content */}
+          <div className="hero-grid relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-5 pb-12 pt-24 sm:px-8 sm:pt-28 md:grid-cols-[1.08fr_0.92fr] md:gap-8 md:pb-16 lg:min-h-[44rem] lg:gap-16 lg:py-28">
+            {/* Hero content */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
               animate={shouldReduceMotion ? false : { opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: "easeOut" }}
-              className="min-w-0 max-w-2xl"
+              className="relative z-10 min-w-0 max-w-2xl text-center md:text-left"
             >
               {/* Availability */}
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#F2B632] sm:text-xs">
-                <span aria-hidden="true" className="size-2 rounded-full bg-[#F2B632]" />
-                Open to Junior Developer Opportunities
-              </span>
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.08] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-white/90 backdrop-blur-md sm:text-xs sm:tracking-[0.13em]">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#F2B632] opacity-75 motion-reduce:animate-none" />
+                  <span className="relative inline-flex size-2 rounded-full bg-[#F2B632]" />
+                </span>
+                Available for opportunities
+              </div>
 
-              {/* Heading */}
-              <h1 className="mt-6 font-display text-[clamp(2rem,7vw,3.75rem)] font-bold leading-[1.12] tracking-[-0.045em]">
-                Hi, I'm Mohammed
-                <span className="mt-2 block text-[#F2B632]">Full Stack Developer</span>
+              {/* Name: solid + outlined, stacked */}
+              <h1
+                style={{ fontFamily: NAME_FONT, fontWeight: 800 }}
+                className="mt-6 text-[clamp(3rem,15vw,4.5rem)] leading-[0.95] tracking-[-0.04em] md:text-6xl lg:text-8xl"
+              >
+                <span className="block text-white">Mohammed</span>
+                <span
+                  className="block text-transparent"
+                  style={{ WebkitTextStroke: "2px #F2B632" }}
+                >
+                  Hasen
+                  <span style={{ WebkitTextStroke: "0" }} className="text-[#F2B632]">
+                    .
+                  </span>
+                </span>
               </h1>
 
-              {/* Professional identity */}
-              <p className="mt-4 text-sm font-semibold tracking-wide text-white/80 sm:text-base">
-                Computer Science and Engineering Graduate
+              {/* Roles: one line */}
+              <p className="mt-6 flex justify-center md:justify-start">
+                <span className="inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-white/[0.08] px-3 py-2 text-[clamp(0.68rem,3.3vw,1rem)] font-semibold backdrop-blur-sm sm:gap-3 sm:px-5 sm:py-2.5">
+                  <span className="text-[#F2B632]">Full-Stack Developer</span>
+                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-white/50" />
+                  <span className="text-white">Computer Engineer</span>
+                </span>
               </p>
 
               {/* Description */}
-              <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8 lg:text-lg">
-                I build modern, responsive web applications, develop reliable backend APIs, and
-                create database-driven solutions. With a foundation in computer science and hands-on
-                development experience, I turn ideas into practical digital products through clean
-                code and thoughtful engineering.
+              <p className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-white/75 sm:text-base sm:leading-8 md:mx-0 lg:text-lg">
+                I design and build modern web applications, reliable APIs, and scalable database
+                solutions — turning complex requirements into practical, user-friendly digital
+                experiences.
               </p>
 
               {/* CTA buttons */}
-              <div className="mt-8 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap">
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:mt-8 min-[480px]:flex-row md:justify-start">
                 <Link
                   to="/"
                   hash="projects"
-                  className="group inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-lg bg-[#F2B632] px-6 py-3 text-sm font-bold text-[#103958] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[#f5c34c] hover:shadow-soft active:scale-[0.98] active:bg-[#e8a91f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] sm:text-base"
+                  className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#F2B632] px-6 py-3 text-sm font-bold text-[#103958] shadow-[0_16px_35px_-18px_rgba(242,182,50,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f7c959] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] min-[480px]:w-auto sm:text-base"
                 >
                   Explore My Projects
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -158,29 +190,11 @@ function Index() {
                   href="/mohammed-resume.pdf"
                   download="mohammed-resume.pdf"
                   aria-label="Download Mohammed Hasen's CV"
-                  className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#103958] active:scale-[0.98] active:bg-white active:text-[#103958] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] sm:text-base"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.07] px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/15 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] min-[480px]:w-auto sm:text-base"
                 >
                   <Download className="size-4" />
                   Download CV
                 </a>
-              </div>
-
-              {/* Core technologies */}
-              <div className="mt-9 border-t border-white/20 pt-5">
-                <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white/65 sm:text-xs">
-                  Technologies I work with
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {["React", "Next.js", "TypeScript", "Laravel", "MySQL"].map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 transition-colors hover:border-[#F2B632]/60 hover:bg-white/15"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
               </div>
             </motion.div>
 
@@ -189,19 +203,19 @@ function Index() {
               initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
               animate={shouldReduceMotion ? false : { opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-              className="relative mx-auto w-full max-w-[18rem] pb-4 sm:max-w-[22rem] md:max-w-[24rem] lg:max-w-[30rem]"
+              className="relative mx-auto w-full max-w-[14rem] min-[400px]:max-w-[17rem] sm:max-w-[23rem] md:max-w-[25rem] lg:max-w-[30rem]"
             >
               {/* Decorative glow */}
               <div
                 aria-hidden="true"
-                className="absolute -right-2 top-20 size-24 rounded-full bg-accent/25 blur-3xl sm:size-32"
+                className="absolute -right-3 top-20 size-28 rounded-full bg-accent/25 blur-3xl sm:size-36"
               />
 
               {/* Image background */}
-              <div className="relative isolate overflow-hidden px-4 pt-7 sm:px-6 sm:pt-9">
+              <div className="relative isolate aspect-[3/4] overflow-hidden px-4 pt-5 sm:px-6 sm:pt-8">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-7 bottom-0 h-[70%] rounded-t-full bg-gradient-to-b from-white/10 via-[#67B4DC]/20 to-[#F2B632]/20"
+                  className="absolute inset-x-7 bottom-0 h-[78%] rounded-t-full border border-white/10 bg-gradient-to-b from-white/10 via-[#67B4DC]/20 to-[#F2B632]/20"
                 />
 
                 <div
@@ -211,40 +225,38 @@ function Index() {
 
                 <img
                   src={heroProfile}
-                  alt="Mohammed Hasen, Full Stack Developer and Computer Science graduate"
+                  alt="Mohammed Hasen, Full-Stack Developer and Computer Science and Engineering graduate"
                   width={600}
                   height={800}
                   fetchPriority="high"
                   decoding="async"
-                  className="relative z-10 mx-auto block max-h-[34rem] w-full object-contain object-bottom drop-shadow-[0_24px_20px_rgba(15,35,70,0.16)]"
+                  className="relative z-10 mx-auto block h-full w-full object-contain object-bottom drop-shadow-[0_24px_20px_rgba(15,35,70,0.16)]"
                 />
               </div>
 
-              {/* Floating development card */}
-              <div className="absolute -left-2 bottom-12 z-20 hidden items-center gap-2.5 rounded-xl border border-white/45 bg-white/90 px-3 py-2.5 text-[#103958] shadow-soft backdrop-blur-xl xl:flex xl:-left-24 xl:bottom-16 xl:px-4">
-                <span className="grid size-9 place-items-center rounded-lg bg-[#DCEFFA] text-[#104B83]">
-                  <Code2 className="size-4.5" />
+              {/* Projects badge */}
+              <div className="absolute right-0 top-4 z-20 flex items-center gap-2 rounded-xl border border-white/15 bg-[#0A2D4B]/90 px-3 py-2.5 text-white shadow-xl backdrop-blur-xl sm:right-1 sm:top-10">
+                <span className="grid size-9 place-items-center rounded-lg bg-[#F2B632] text-[#103958]">
+                  <Layers className="size-4" />
                 </span>
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#104B83]/65">
-                    Building
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/70">
+                    Projects
                   </p>
-                  <p className="mt-0.5 text-sm font-bold">Full-stack applications</p>
+                  <p className="font-display text-xl font-bold leading-none">{PROJECTS.length}</p>
                 </div>
               </div>
 
-              {/* Projects card */}
-              <div className="absolute right-0 top-16 z-20 hidden items-center gap-3 rounded-2xl border border-white/15 bg-[#0A2D4B]/90 px-3 py-2.5 text-white shadow-xl backdrop-blur-xl xl:flex xl:-right-4 xl:top-24 xl:px-4 xl:py-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-[#F2B632] text-[#103958]">
-                  <Layers className="size-5" />
+              {/* Floating development card */}
+              <div className="absolute -left-2 bottom-12 z-20 hidden items-center gap-2.5 rounded-xl border border-white/45 bg-white/90 px-3 py-2.5 text-[#103958] shadow-soft backdrop-blur-xl xl:flex xl:-left-20 xl:bottom-16 xl:px-4">
+                <span className="grid size-9 place-items-center rounded-lg bg-[#DCEFFA] text-[#104B83]">
+                  <Code2 className="size-4" />
                 </span>
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/65">
-                    Projects
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#104B83]/70">
+                    Building
                   </p>
-                  <p className="font-display text-2xl font-bold leading-none">
-                    4<span className="text-[#F2B632]">+</span>
-                  </p>
+                  <p className="mt-0.5 text-sm font-bold">Full-stack applications</p>
                 </div>
               </div>
             </motion.div>
@@ -315,7 +327,7 @@ function Index() {
                 <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
                   Education & Experience
                 </p>
-                <div className="relative ml-5 space-y-4 border-l border-primary/20 pl-7">
+                <div className="relative ml-4 space-y-4 border-l border-primary/20 pl-6 sm:ml-5 sm:pl-7">
                   <motion.div
                     initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
                     {...(shouldReduceMotion ? {} : { whileInView: { opacity: 1, x: 0 } })}
@@ -328,7 +340,7 @@ function Index() {
                       {...(shouldReduceMotion ? {} : { whileInView: { scale: 1 } })}
                       viewport={{ once: true }}
                       transition={{ delay: 0.12, type: "spring", stiffness: 260, damping: 18 }}
-                      className="absolute -left-[46px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-primary text-primary-foreground shadow-[0_0_24px_color-mix(in_oklab,var(--primary)_35%,transparent)]"
+                      className="absolute -left-[42px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-primary text-primary-foreground shadow-[0_0_24px_color-mix(in_oklab,var(--primary)_35%,transparent)] sm:-left-[46px]"
                     >
                       <GraduationCap className="h-4 w-4" />
                     </motion.span>
@@ -357,7 +369,7 @@ function Index() {
                       {...(shouldReduceMotion ? {} : { whileInView: { scale: 1 } })}
                       viewport={{ once: true }}
                       transition={{ delay: 0.24, type: "spring", stiffness: 260, damping: 18 }}
-                      className="absolute -left-[46px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-accent text-accent-foreground"
+                      className="absolute -left-[42px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-accent text-accent-foreground sm:-left-[46px]"
                     >
                       <Code2 className="h-4 w-4" />
                     </motion.span>
@@ -389,15 +401,15 @@ function Index() {
                     initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
                     {...(shouldReduceMotion ? {} : { whileInView: { opacity: 1, x: 0 } })}
                     viewport={{ once: true, amount: 0.35 }}
-                    transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
+                    transition={{ duration: 0.55, delay: 0.24, ease: "easeOut" }}
                     className="relative"
                   >
                     <motion.span
                       initial={shouldReduceMotion ? false : { scale: 0 }}
                       {...(shouldReduceMotion ? {} : { whileInView: { scale: 1 } })}
                       viewport={{ once: true }}
-                      transition={{ delay: 0.24, type: "spring", stiffness: 260, damping: 18 }}
-                      className="absolute -left-[46px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-accent text-accent-foreground"
+                      transition={{ delay: 0.36, type: "spring", stiffness: 260, damping: 18 }}
+                      className="absolute -left-[42px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-accent text-accent-foreground sm:-left-[46px]"
                     >
                       <Layers className="h-4 w-4" />
                     </motion.span>
@@ -434,7 +446,7 @@ function Index() {
                       {slug ? (
                         <img
                           src={`https://cdn.simpleicons.org/${slug}`}
-                          alt="Portrait of Mohammed Hasen, Full Stack Developer"
+                          alt=""
                           loading="lazy"
                           width={16}
                           height={16}
@@ -483,7 +495,7 @@ function Index() {
           id="projects"
           className="relative scroll-mt-24 overflow-hidden bg-muted px-6 py-24"
         >
-          <Squiggle className="right-[12%] top-16 text-foreground/70" />
+          <Squiggle className="right-[12%] top-16 hidden text-foreground/70 sm:block" />
           <div className="mx-auto max-w-6xl">
             <SectionTitle
               eyebrow="Portfolio"
@@ -579,7 +591,7 @@ function Index() {
         </section>
 
         {/* Skills */}
-        <section id="skills" className="scroll-mt-24 bg-muted px-6 py-24">
+        <section id="skills" className="scroll-mt-24 bg-background px-6 py-24">
           <div className="mx-auto max-w-6xl">
             <SectionTitle
               eyebrow="Technical Expertise"
