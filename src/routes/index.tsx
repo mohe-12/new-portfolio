@@ -142,10 +142,17 @@ function Index() {
                 Available for opportunities
               </div>
 
+              {/* Greeting */}
+              <p className="mt-5 flex items-center justify-center gap-3 text-center text-[clamp(0.8rem,2.8vw,0.95rem)] font-semibold uppercase leading-tight tracking-[0.28em] text-white/85 md:mt-6 md:justify-start">
+                <span aria-hidden="true" className="h-px w-8 bg-[#F2B632] sm:w-12" />
+                Hello, I’m
+                <span aria-hidden="true" className="h-px w-8 bg-[#F2B632] sm:w-12" />
+              </p>
+
               {/* Name: solid + outlined, stacked */}
               <h1
                 style={{ fontFamily: NAME_FONT, fontWeight: 800 }}
-                className="mt-6 text-[clamp(3rem,15vw,4.5rem)] leading-[0.95] tracking-[-0.04em] md:text-6xl lg:text-8xl"
+                className="mt-2 text-[clamp(3rem,15vw,4.5rem)] leading-[0.95] tracking-[-0.04em] md:mt-3 md:text-6xl lg:text-8xl"
               >
                 <span className="block text-white">Mohammed</span>
                 <span
