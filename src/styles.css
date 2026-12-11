@@ -180,6 +180,13 @@ html {
 
 body {
   font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 h1,

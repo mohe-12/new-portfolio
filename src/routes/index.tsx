@@ -127,7 +127,7 @@ function Index() {
               {/* Heading */}
               <h1 className="mt-6 font-display text-[clamp(2rem,7vw,3.75rem)] font-bold leading-[1.12] tracking-[-0.045em]">
                 Hi, I'm Mohammed
-                <span className="mt-2 block text-[#F2B632]">Full Stack Developer.</span>
+                <span className="mt-2 block text-[#F2B632]">Full Stack Developer</span>
               </h1>
 
               {/* Professional identity */}
@@ -148,7 +148,7 @@ function Index() {
                 <Link
                   to="/"
                   hash="projects"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#F2B632] px-6 py-3 text-sm font-bold text-[#103958] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[#f5c34c] hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] sm:text-base"
+                  className="group inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-lg bg-[#F2B632] px-6 py-3 text-sm font-bold text-[#103958] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[#f5c34c] hover:shadow-soft active:scale-[0.98] active:bg-[#e8a91f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] sm:text-base"
                 >
                   Explore My Projects
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -158,7 +158,7 @@ function Index() {
                   href="/mohammed-resume.pdf"
                   download="mohammed-resume.pdf"
                   aria-label="Download Mohammed Hasen's CV"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#103958] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] sm:text-base"
+                  className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#103958] active:scale-[0.98] active:bg-white active:text-[#103958] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] sm:text-base"
                 >
                   <Download className="size-4" />
                   Download CV
@@ -463,7 +463,7 @@ function Index() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {SERVICES.map(({ I, t, d }, i) => (
                 <Reveal key={t} variant="zoom" delay={i * 100}>
-                  <div className="group h-full rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5">
+                  <div className="group h-full touch-manipulation rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 active:-translate-y-0.5 active:border-primary/40 active:shadow-xl active:shadow-primary/5">
                     <div className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                       <I aria-hidden="true" className="h-6 w-6" />
                     </div>
@@ -494,7 +494,7 @@ function Index() {
             <div className="grid gap-8 md:grid-cols-2">
               {PROJECTS.filter((p) => filter === "All" || p.category === filter).map((p, i) => (
                 <Reveal key={`${filter}-${p.n}`} delay={(i % 2) * 120}>
-                  <article className="group h-full overflow-hidden rounded-3xl border border-border bg-card transition duration-300 hover:-translate-y-1.5 hover:shadow-glow">
+                  <article className="group h-full overflow-hidden rounded-3xl border border-border bg-card touch-manipulation transition duration-300 hover:-translate-y-1.5 hover:shadow-glow focus-within:-translate-y-1.5 focus-within:shadow-glow active:-translate-y-0.5 active:shadow-glow">
                     <div className="relative overflow-hidden">
                       <FadeImg
                         src={p.img}
@@ -549,7 +549,7 @@ function Index() {
                             href={p.live}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                            className="inline-flex touch-manipulation items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                           >
                             Live Demo
                             <ExternalLink aria-hidden="true" className="h-4 w-4" />
@@ -564,7 +564,7 @@ function Index() {
                             href={p.repo}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary"
+                            className="inline-flex touch-manipulation items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary active:scale-[0.98] active:border-primary active:text-primary"
                           >
                             <Github className="h-4 w-4" /> GitHub
                           </a>
@@ -682,7 +682,7 @@ function TalkBanner() {
             <Link
               to="/"
               hash="contact"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground transition hover:-translate-y-0.5 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5"
+              className="group inline-flex w-full touch-manipulation items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground transition hover:-translate-y-0.5 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5"
             >
               Contact me
               <ArrowRight className="h-4 w-4" />
@@ -691,7 +691,7 @@ function TalkBanner() {
             <a
               href="/mohammed-resume.pdf"
               download="mohammed-resume.pdf"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#104B83] active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5"
+              className="group inline-flex w-full touch-manipulation items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#104B83] active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5"
             >
               <Download className="h-4 w-4" />
               Download CV
@@ -763,7 +763,7 @@ function Contact() {
                   href={h}
                   target={h.startsWith("mailto:") || h.startsWith("tel:") ? undefined : "_blank"}
                   rel={h.startsWith("mailto:") || h.startsWith("tel:") ? undefined : "noreferrer"}
-                  className="group flex min-w-0 items-center gap-3 font-medium transition-colors duration-300 hover:text-accent"
+                  className="group flex min-w-0 touch-manipulation items-center gap-3 font-medium transition-colors duration-300 hover:text-accent active:text-accent"
                 >
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 bg-white/10 transition-all duration-300 group-hover:border-accent/40 group-hover:bg-accent/15">
                     <I className="h-5 w-5" />

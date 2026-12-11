@@ -12,7 +12,7 @@ export function SiteFooter() {
         <div className="flex flex-col items-center text-center md:items-start md:text-left">
           <Link
             to="/"
-            className="group flex shrink-0 items-center"
+            className="group flex shrink-0 cursor-pointer items-center touch-manipulation active:scale-[0.97]"
             aria-label="Mohammed — Software Engineer, back to top"
           >
             <BrandLogo className="h-8 w-auto transition-transform duration-300 group-hover:scale-[1.03] sm:h-9 lg:h-10" />
@@ -33,7 +33,7 @@ export function SiteFooter() {
                 <Link
                   to="/"
                   hash={n.id}
-                  className="text-muted-foreground transition-colors duration-200 hover:text-primary"
+                  className="text-muted-foreground touch-manipulation transition-colors duration-200 hover:text-primary active:text-primary"
                 >
                   {n.label}
                 </Link>
@@ -58,7 +58,7 @@ export function SiteFooter() {
                 aria-label={l}
                 target={l === "Email" ? undefined : "_blank"}
                 rel={l === "Email" ? undefined : "noreferrer"}
-                className="grid h-11 w-11 place-items-center rounded-full border border-border bg-secondary text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="grid h-11 w-11 touch-manipulation place-items-center rounded-full border border-border bg-secondary text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-primary-foreground active:scale-95 active:border-primary active:bg-primary active:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <I className="h-5 w-5" />
               </a>

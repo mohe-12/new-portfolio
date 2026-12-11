@@ -203,7 +203,7 @@ export function SiteHeader() {
             to="/"
             hash="home"
             onClick={closeMenu}
-            className="group flex min-w-0 shrink-0 items-center gap-2 pl-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+            className="group flex min-w-0 shrink-0 cursor-pointer items-center gap-2 pl-0.5 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 active:scale-[0.97]"
             aria-label="Mohammed Hasen — Back to top"
           >
             <BrandLogo className="h-7 w-auto transition-transform duration-300 motion-reduce:transition-none group-hover:scale-[1.03] sm:h-8 lg:h-9 [&_.stroke-primary]:stroke-primary" />
