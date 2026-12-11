@@ -103,102 +103,151 @@ function Index() {
       <SiteHeader />
       <main>
         {/* Hero */}
-        <section
-          id="home"
-          className="bg-hero relative isolate overflow-hidden text-primary-foreground"
-        >
-          {/* Background effects */}
+        <section id="home" className="hero-section relative isolate overflow-hidden text-white">
+          {/* Background glow */}
           <div
             aria-hidden="true"
-            className="grid-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_90%_80%_at_70%_35%,#000_40%,transparent_100%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-28 top-20 size-[26rem] rounded-full bg-primary-glow/25 blur-3xl"
+            className="pointer-events-none absolute -right-32 top-12 size-[34rem] rounded-full bg-white/10 blur-3xl"
           />
 
-          <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-14 pt-28 sm:px-8 sm:pt-32 lg:min-h-[40rem] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-28">
+          <div className="hero-grid relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-32 md:grid-cols-[1.08fr_0.92fr] md:gap-8 lg:min-h-[44rem] lg:gap-16 lg:py-28">
             {/* Content */}
-            <div className="animate-rise min-w-0 max-w-2xl">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              animate={shouldReduceMotion ? false : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              className="min-w-0 max-w-2xl"
+            >
               {/* Availability */}
-              <span className="availability-badge inline-flex items-center gap-2 rounded-full border border-primary-foreground/30  px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground xl:text-xs">
-                <span
-                  aria-hidden="true"
-                  className="availability-indicator size-2.5 rounded-full bg-accent"
-                />
-                Open to Junior Developer Roles
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#F2B632] sm:text-xs">
+                <span aria-hidden="true" className="size-2 rounded-full bg-[#F2B632]" />
+                Open to Junior Developer Opportunities
               </span>
 
               {/* Heading */}
-              <h1 className="mt-5 font-display text-[clamp(1.85rem,8vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
+              <h1 className="mt-6 font-display text-[clamp(2rem,7vw,3.75rem)] font-bold leading-[1.12] tracking-[-0.045em]">
                 Hi, I'm Mohammed
-                <span className="block text-brand-gradient">
-                  Junior <span className="whitespace-nowrap">Full-Stack</span> Developer.
-                </span>
+                <span className="mt-2 block text-[#F2B632]">Full Stack Developer.</span>
               </h1>
 
-              {/* Description */}
-              <p className="mt-5 max-w-xl text-base leading-7 text-primary-foreground/75 lg:text-lg">
-                I design and build complete web apps, from clean, responsive interfaces to secure
-                APIs and databases, and I'm ready to contribute to a real team.
+              {/* Professional identity */}
+              <p className="mt-4 text-sm font-semibold tracking-wide text-white/80 sm:text-base">
+                Computer Science and Engineering Graduate
               </p>
 
-              {/* Buttons */}
-              <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+              {/* Description */}
+              <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8 lg:text-lg">
+                I build modern, responsive web applications, develop reliable backend APIs, and
+                create database-driven solutions. With a foundation in computer science and hands-on
+                development experience, I turn ideas into practical digital products through clean
+                code and thoughtful engineering.
+              </p>
+
+              {/* CTA buttons */}
+              <div className="mt-8 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap">
                 <Link
                   to="/"
                   hash="projects"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-4 py-3 text-sm font-bold text-accent-foreground shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-glow sm:px-7 sm:text-base"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#F2B632] px-6 py-3 text-sm font-bold text-[#103958] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[#f5c34c] hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] sm:text-base"
                 >
-                  View Projects
-                  <ArrowRight className="hidden size-4 transition-transform duration-300 group-hover:translate-x-1 sm:block" />
+                  Explore My Projects
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
 
                 <a
                   href="/mohammed-resume.pdf"
                   download="mohammed-resume.pdf"
-                  aria-label="Download my CV"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/25 bg-primary-foreground/[0.06] px-4 py-3 text-sm font-semibold transition duration-300 hover:border-primary-foreground/50 hover:bg-primary-foreground/10 sm:px-6 sm:text-base"
+                  aria-label="Download Mohammed Hasen's CV"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#103958] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-deep)] sm:text-base"
                 >
-                  <Download className="size-4 shrink-0" />
+                  <Download className="size-4" />
                   Download CV
                 </a>
               </div>
 
-              {/* Stack */}
-              <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-primary-foreground/15 pt-5">
-                <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary-foreground/55 sm:text-xs">
-                  Core Stack
-                </span>
-                {["React", "TypeScript", "Node.js", "Laravel", "MySQL"].map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-1.5 text-[11px] font-medium text-primary-foreground/85 sm:text-xs"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-            </div>
+              {/* Core technologies */}
+              <div className="mt-9 border-t border-white/20 pt-5">
+                <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white/65 sm:text-xs">
+                  Technologies I work with
+                </p>
 
-            {/* Photo (single version, all screens) */}
-            <div className="relative mx-auto w-full max-w-[16rem] sm:max-w-[20rem] lg:max-w-[26rem]">
-              <div className="relative isolate overflow-hidden">
+                <div className="flex flex-wrap gap-2">
+                  {["React", "Next.js", "TypeScript", "Laravel", "MySQL"].map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 transition-colors hover:border-[#F2B632]/60 hover:bg-white/15"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Profile image */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+              animate={shouldReduceMotion ? false : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+              className="relative mx-auto w-full max-w-[18rem] pb-4 sm:max-w-[22rem] md:max-w-[24rem] lg:max-w-[30rem]"
+            >
+              {/* Decorative glow */}
+              <div
+                aria-hidden="true"
+                className="absolute -right-2 top-20 size-24 rounded-full bg-accent/25 blur-3xl sm:size-32"
+              />
+
+              {/* Image background */}
+              <div className="relative isolate overflow-hidden px-4 pt-7 sm:px-6 sm:pt-9">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-5 bottom-0 h-[76%] rounded-t-full bg-gradient-to-b from-accent/90 to-primary/40"
+                  className="absolute inset-x-7 bottom-0 h-[70%] rounded-t-full bg-gradient-to-b from-white/10 via-[#67B4DC]/20 to-[#F2B632]/20"
                 />
+
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#104B83]/35 to-transparent"
+                />
+
                 <img
                   src={heroProfile}
-                  alt="Mohammed Hasen, Junior Full-Stack Developer"
+                  alt="Mohammed Hasen, Full Stack Developer and Computer Science graduate"
                   width={600}
                   height={800}
                   fetchPriority="high"
                   decoding="async"
-                  className="relative z-10 mx-auto block max-h-[30rem] w-full object-contain object-bottom"
+                  className="relative z-10 mx-auto block max-h-[34rem] w-full object-contain object-bottom drop-shadow-[0_24px_20px_rgba(15,35,70,0.16)]"
                 />
               </div>
-            </div>
+
+              {/* Floating development card */}
+              <div className="absolute -left-2 bottom-12 z-20 hidden items-center gap-2.5 rounded-xl border border-white/45 bg-white/90 px-3 py-2.5 text-[#103958] shadow-soft backdrop-blur-xl xl:flex xl:-left-24 xl:bottom-16 xl:px-4">
+                <span className="grid size-9 place-items-center rounded-lg bg-[#DCEFFA] text-[#104B83]">
+                  <Code2 className="size-4.5" />
+                </span>
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#104B83]/65">
+                    Building
+                  </p>
+                  <p className="mt-0.5 text-sm font-bold">Full-stack applications</p>
+                </div>
+              </div>
+
+              {/* Projects card */}
+              <div className="absolute right-0 top-16 z-20 hidden items-center gap-3 rounded-2xl border border-white/15 bg-[#0A2D4B]/90 px-3 py-2.5 text-white shadow-xl backdrop-blur-xl xl:flex xl:-right-4 xl:top-24 xl:px-4 xl:py-3">
+                <span className="grid size-10 place-items-center rounded-xl bg-[#F2B632] text-[#103958]">
+                  <Layers className="size-5" />
+                </span>
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/65">
+                    Projects
+                  </p>
+                  <p className="font-display text-2xl font-bold leading-none">
+                    4<span className="text-[#F2B632]">+</span>
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </section>
 
@@ -254,18 +303,17 @@ function Index() {
               <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
                 Engineering solutions, not just <span className="text-primary">screens</span>
               </h2>
-              <p className="mt-6 text-muted-foreground">
-                I'm a <strong>full-stack developer</strong> and Computer Science graduate from
-                <strong> Bule Hora University</strong>. I build responsive, scalable web
-                applications using <strong>React.js</strong>, <strong>Next.js</strong>,{" "}
-                <strong>Node.js</strong>,<strong> Laravel</strong>, <strong>TypeScript</strong>, and
-                modern database technologies. From corporate websites to university management
-                systems, I create practical solutions with <strong>clean architecture</strong> and{" "}
-                <strong>intuitive user experiences</strong>.
+              <p className="mt-6 text-base leading-7 text-muted-foreground">
+                I'm a <strong>Full Stack Developer</strong> and Computer Science and Engineering
+                graduate from <strong>Bule Hora University</strong>. I enjoy building responsive web
+                applications, developing backend solutions, and working with databases to solve
+                practical problems. My experience includes developing frontend interfaces,
+                collaborating with development teams, and deploying web projects. I'm continuously
+                improving my skills in modern web technologies and software engineering.
               </p>
               <div className="mt-8">
                 <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-                  Educational journey
+                  Education & Experience
                 </p>
                 <div className="relative ml-5 space-y-4 border-l border-primary/20 pl-7">
                   <motion.div
@@ -311,6 +359,46 @@ function Index() {
                       transition={{ delay: 0.24, type: "spring", stiffness: 260, damping: 18 }}
                       className="absolute -left-[46px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-accent text-accent-foreground"
                     >
+                      <Code2 className="h-4 w-4" />
+                    </motion.span>
+
+                    <div className="group rounded-2xl border border-primary/25 bg-secondary p-5 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_45px_-28px_color-mix(in_oklab,var(--primary)_55%,transparent)]">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                        <span className="rounded-full border border-primary/15 bg-background/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
+                          Internship
+                        </span>
+                        <span className="text-xs font-medium text-muted-foreground">
+                          Jul 2025 – Oct 2025
+                        </span>
+                      </div>
+
+                      <p className="font-semibold">Web Development Intern</p>
+
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        Madda Walabu University · College of Computing
+                      </p>
+
+                      <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                        Developed responsive frontend interfaces using Next.js, React, and Tailwind
+                        CSS. Collaborated with a development team using Git and GitHub, tested
+                        responsive layouts, documented work, and contributed to website deployment.
+                      </p>
+                    </div>
+                  </motion.div>
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
+                    {...(shouldReduceMotion ? {} : { whileInView: { opacity: 1, x: 0 } })}
+                    viewport={{ once: true, amount: 0.35 }}
+                    transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
+                    className="relative"
+                  >
+                    <motion.span
+                      initial={shouldReduceMotion ? false : { scale: 0 }}
+                      {...(shouldReduceMotion ? {} : { whileInView: { scale: 1 } })}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.24, type: "spring", stiffness: 260, damping: 18 }}
+                      className="absolute -left-[46px] top-5 grid h-9 w-9 place-items-center rounded-full border-4 border-background bg-accent text-accent-foreground"
+                    >
                       <Layers className="h-4 w-4" />
                     </motion.span>
                     <div className="group rounded-2xl border border-primary/25 bg-secondary p-5 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_18px_45px_-28px_color-mix(in_oklab,var(--primary)_55%,transparent)]">
@@ -335,7 +423,7 @@ function Index() {
               </div>
               <div className="mt-10 max-w-xl border-t border-border pt-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-                  Working daily with
+                  Technologies I work with
                 </p>
                 <ul className="mt-4 flex flex-wrap items-center gap-2.5">
                   {ABOUT_STACK.map(({ name, slug }) => (
@@ -346,7 +434,7 @@ function Index() {
                       {slug ? (
                         <img
                           src={`https://cdn.simpleicons.org/${slug}`}
-                          alt=""
+                          alt="Portrait of Mohammed Hasen, Full Stack Developer"
                           loading="lazy"
                           width={16}
                           height={16}
@@ -367,24 +455,22 @@ function Index() {
           <Squiggle className="right-[10%] top-12 hidden text-primary sm:block" />
           <span className="absolute left-[8%] top-10 hidden h-10 w-10 rounded-full border-4 border-accent/60 sm:block" />
           <div className="mx-auto max-w-6xl">
-            <SectionTitle eyebrow="Services" title="What I can do for you" />
+            <SectionTitle
+              eyebrow="What I offer"
+              title="Building digital solutions that work"
+              sub="I develop modern web solutions that help individuals, businesses, and organizations solve practical problems."
+            />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {SERVICES.map(({ I, t, d }, i) => (
                 <Reveal key={t} variant="zoom" delay={i * 100}>
-                  <div
-                    className={`group h-full rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground hover:shadow-glow ${i === 1 ? "border-primary bg-primary text-primary-foreground shadow-glow" : "border-border bg-card"}`}
-                  >
-                    <div
-                      className={`grid h-14 w-14 place-items-center rounded-2xl transition group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground ${i === 1 ? "bg-primary-foreground/15" : "bg-secondary text-primary"}`}
-                    >
-                      <I className="h-6 w-6" />
+                  <div className="group h-full rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <I aria-hidden="true" className="h-6 w-6" />
                     </div>
-                    <h3 className="mt-6 text-lg font-semibold">{t}</h3>
-                    <p
-                      className={`mt-2 text-sm group-hover:text-primary-foreground/80 ${i === 1 ? "text-primary-foreground/80" : "text-muted-foreground"}`}
-                    >
-                      {d}
-                    </p>
+
+                    <h3 className="mt-6 text-lg font-semibold text-foreground">{t}</h3>
+
+                    <p className="mt-3 text-sm leading-7 text-muted-foreground">{d}</p>
                   </div>
                 </Reveal>
               ))}
@@ -419,24 +505,26 @@ function Index() {
                       />
                     </div>
                     <div className="p-5 sm:p-7">
-                      <div className="mb-4 flex items-center justify-between gap-3">
-                        <p className="inline-flex items-baseline gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                          Project
-                          <span className="font-display text-sm font-bold tabular-nums tracking-normal text-primary">
-                            {p.n}
+                      <div className="mb-5 flex items-center justify-between gap-3">
+                        <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground sm:text-sm">
+                          <span className="font-display text-sm font-bold tabular-nums tracking-normal text-primary sm:text-base">
+                            {p.n}.
                           </span>
+                          <span>{p.category}</span>
                         </p>
+
                         <span
-                          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
+                          aria-label={`Project status: ${p.status}`}
+                          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold tracking-wide transition-colors sm:px-3 sm:text-xs ${
                             p.status === "Completed"
-                              ? "border-primary/15 bg-primary/10 text-primary"
-                              : "border-accent/40 bg-accent/20 text-accent-foreground"
+                              ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                              : "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300"
                           }`}
                         >
                           <span
                             aria-hidden="true"
-                            className={`h-1.5 w-1.5 rounded-full ${
-                              p.status === "Completed" ? "bg-primary" : "bg-accent-foreground"
+                            className={`size-1.5 rounded-full ${
+                              p.status === "Completed" ? "bg-emerald-500" : "bg-amber-500"
                             }`}
                           />
                           {p.status}
@@ -460,14 +548,15 @@ function Index() {
                           <a
                             href={p.live}
                             target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                           >
-                            Live Demo <ExternalLink className="h-4 w-4" />
+                            Live Demo
+                            <ExternalLink aria-hidden="true" className="h-4 w-4" />
                           </a>
                         ) : (
-                          <span className="inline-flex items-center gap-2 rounded-full bg-muted px-5 py-2.5 text-sm font-medium text-muted-foreground">
-                            Live Demo
+                          <span className="inline-flex items-center rounded-lg bg-muted px-4 py-2.5 text-sm font-medium text-muted-foreground">
+                            Demo coming soon
                           </span>
                         )}
                         {p.repo && (
@@ -475,7 +564,7 @@ function Index() {
                             href={p.repo}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary"
+                            className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary"
                           >
                             <Github className="h-4 w-4" /> GitHub
                           </a>
@@ -492,7 +581,11 @@ function Index() {
         {/* Skills */}
         <section id="skills" className="scroll-mt-24 bg-muted px-6 py-24">
           <div className="mx-auto max-w-6xl">
-            <SectionTitle eyebrow="Toolkit" title="Technologies I have Used" />
+            <SectionTitle
+              eyebrow="Technical Expertise"
+              title="Technologies & Tools"
+              sub="The technologies and tools I use to build responsive web applications and practical software solutions."
+            />
             <div className="grid gap-6 md:grid-cols-2">
               {SKILLS.map((g, gi) => (
                 <Reveal
@@ -570,9 +663,9 @@ function ProjectTabs({ filter, setFilter }: { filter: string; setFilter: (f: str
 
 function TalkBanner() {
   return (
-    <section className="bg-hero relative overflow-hidden text-primary-foreground">
+    <section className="bg-hero relative overflow-hidden text-white">
       <div className="grid-dots absolute inset-0 opacity-50" />
-      <Squiggle className="left-[45%] top-1/2 hidden text-primary-foreground/70 md:block" />
+      <Squiggle className="left-[45%] top-1/2 hidden text-white/70 md:block" />
       <Reveal className="relative mx-auto grid max-w-6xl items-end gap-6 px-6 pt-16 md:grid-cols-2">
         <div className="pb-10 sm:pb-16">
           <span className="mb-4 block h-3 w-3 rounded-full bg-accent" />
@@ -581,7 +674,7 @@ function TalkBanner() {
             <br />
             Let's talk
           </h2>
-          <p className="mt-4 max-w-md text-primary-foreground/80">
+          <p className="mt-4 max-w-md text-white/80">
             From a first idea to a finished product, I'd love to help you build it.
           </p>
 
@@ -598,7 +691,7 @@ function TalkBanner() {
             <a
               href="/mohammed-resume.pdf"
               download="mohammed-resume.pdf"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary-foreground/30 px-6 py-3 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary-foreground hover:text-primary active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#104B83] active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5"
             >
               <Download className="h-4 w-4" />
               Download CV
@@ -629,24 +722,25 @@ function Contact() {
   };
 
   const input =
-    "w-full rounded-xl border border-border bg-background/80 px-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none transition-all duration-300 focus:border-primary focus:ring-4 focus:ring-primary/10";
+    "min-h-12 w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-200 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 focus-visible:outline-none motion-reduce:transition-none";
 
   return (
     <section id="contact" className="scroll-mt-24 overflow-x-clip px-4 py-16 sm:px-6 sm:py-24">
-      <div className="bg-hero relative mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2rem] p-6 text-primary-foreground sm:rounded-[2.5rem] sm:p-10 md:grid-cols-2 md:items-center lg:p-14">
+      <div className="bg-hero relative mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2rem] p-6 text-white sm:rounded-[2.5rem] sm:p-10 md:grid-cols-2 md:items-center lg:p-14">
         {/* Background */}
         <div className="grid-dots absolute inset-0 opacity-40" />
 
         {/* Contact information */}
         <Reveal variant="left" className="relative">
-          <SectionEyebrow className="text-left text-accent">Contact</SectionEyebrow>
+          <SectionEyebrow className="text-left text-accent">Get in Touch</SectionEyebrow>
 
-          <h2 className="mt-3 text-left text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
-            Let's Create Something Amazing!
+          <h2 className="mt-3 text-left text-3xl font-bold leading-tight tracking-tight sm:mt-4 sm:text-4xl lg:text-5xl">
+            Let's Build Something Meaningful Together.
           </h2>
 
-          <p className="mt-5 max-w-md leading-relaxed text-primary-foreground/80">
-            Have a project, a role or an idea? Send a message and I'll get back to you.
+          <p className="mt-4 max-w-md text-base leading-7 text-white/80 sm:text-[17px] sm:leading-8">
+            Have a project idea, a development opportunity, or a question? I'd be happy to hear from
+            you. Let's discuss how we can bring your ideas to life.
           </p>
 
           {/* Contact links */}
@@ -671,7 +765,7 @@ function Contact() {
                   rel={h.startsWith("mailto:") || h.startsWith("tel:") ? undefined : "noreferrer"}
                   className="group flex min-w-0 items-center gap-3 font-medium transition-colors duration-300 hover:text-accent"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-primary-foreground/10 bg-primary-foreground/10 transition-all duration-300 group-hover:border-accent/40 group-hover:bg-accent/15">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 bg-white/10 transition-all duration-300 group-hover:border-accent/40 group-hover:bg-accent/15">
                     <I className="h-5 w-5" />
                   </span>
 
@@ -707,9 +801,13 @@ function Contact() {
 
               <input
                 id="contact-name"
+                name="name"
+                type="text"
                 autoComplete="name"
                 required
-                placeholder="John Doe"
+                minLength={2}
+                maxLength={80}
+                placeholder="Your name"
                 className={input}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -724,9 +822,11 @@ function Contact() {
 
               <input
                 id="contact-email"
+                name="email"
+                type="email"
                 autoComplete="email"
                 required
-                type="email"
+                maxLength={254}
                 placeholder="you@example.com"
                 className={input}
                 value={form.email}
@@ -742,7 +842,10 @@ function Contact() {
 
               <textarea
                 id="contact-message"
+                name="message"
                 required
+                minLength={10}
+                maxLength={5000}
                 rows={5}
                 placeholder="Tell me about your project, goals, or ideas..."
                 className={`${input} min-h-36 resize-y`}
@@ -754,7 +857,7 @@ function Contact() {
             {/* Submit */}
             <Button
               type="submit"
-              className="group h-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-accent-foreground transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="group flex min-h-12 min-w-0 items-center gap-3 rounded-xl font-medium transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#103958]"
             >
               Send message
               <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

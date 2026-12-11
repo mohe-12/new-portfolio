@@ -14,28 +14,22 @@ export function ThemeToggle() {
     } catch {
       /* Storage may be blocked. */
     }
-    const preferred = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = (value: Theme) => {
       document.documentElement.classList.toggle("dark", value === "dark");
       setTheme(value);
     };
-    apply(saved === "dark" || saved === "light" ? saved : preferred.matches ? "dark" : "light");
-    const onPreference = (event: MediaQueryListEvent) => {
-      if (saved !== "light" && saved !== "dark") apply(event.matches ? "dark" : "light");
-    };
+    apply(saved === "dark" ? "dark" : "light");
     const onStorage = (event: StorageEvent) => {
       if (event.key !== "portfolio-theme") return;
       saved = event.newValue;
-      apply(saved === "dark" || saved === "light" ? saved : preferred.matches ? "dark" : "light");
+      apply(saved === "dark" ? "dark" : "light");
     };
     const onChoice = () => {
       saved = document.documentElement.classList.contains("dark") ? "dark" : "light";
     };
-    preferred.addEventListener("change", onPreference);
     window.addEventListener("storage", onStorage);
     window.addEventListener("portfolio-theme-change", onChoice);
     return () => {
-      preferred.removeEventListener("change", onPreference);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("portfolio-theme-change", onChoice);
     };
@@ -57,6 +51,7 @@ export function ThemeToggle() {
     <div className="theme-toggle group fixed z-[60]">
       <Button
         type="button"
+        aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
         variant="outline"
         size="icon"
         onClick={toggle}

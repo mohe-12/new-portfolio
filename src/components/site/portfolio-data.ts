@@ -9,7 +9,19 @@ export const ABOUT_STACK: { name: string; slug: string | null }[] = [
   { name: "Tailwind CSS", slug: "tailwindcss" },
 ];
 
-export const PROJECTS = [
+type Project = {
+  n: string;
+  title: string;
+  category: "Frontend" | "Full-Stack" | "Portfolio";
+  status: "Completed" | "In Progress";
+  img: string;
+  live?: string;
+  repo?: string;
+  desc: string;
+  stack: string[];
+};
+
+export const PROJECTS: Project[] = [
   {
     n: "01",
     title: "Yetebabarut Beherawi Petroleum (YBP)",
@@ -17,8 +29,8 @@ export const PROJECTS = [
     status: "Completed",
     img: "https://i.postimg.cc/JnS2b2nc/ybp.png",
     live: "https://ybp-website-mohe.vercel.app/",
-    repo: "https://github.com/mohe-12/ybp-website",
-    desc: "A responsive corporate website developed for a petroleum company in Bale Robe, Ethiopia. The platform presents the company's professional identity, services, and business information through a modern and accessible web experience.",
+    repo: "https://github.com/mohe-12/",
+    desc: "A responsive corporate website for a petroleum company in Bale Robe, Ethiopia. Built with Next.js, React, and Tailwind CSS to present the company's services, business information, and professional identity.",
     stack: ["Next.js", "React.js", "Tailwind CSS", "Vercel"],
   },
   {
@@ -27,7 +39,7 @@ export const PROJECTS = [
     category: "Full-Stack",
     status: "In Progress",
     img: "https://i.postimg.cc/gcK1nmFf/ems.png",
-    repo: "https://github.com/mohe-12/employee-management-system",
+    repo: "https://github.com/mohe-12/",
     desc: "A full-stack employee management platform developed for Bule Hora University to centralize staff administration, attendance tracking, leave workflows, departmental operations, and role-based user management.",
     stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
   },
@@ -37,7 +49,7 @@ export const PROJECTS = [
     category: "Full-Stack",
     status: "In Progress",
     img: "https://i.postimg.cc/W4rHjP7R/mozi.png",
-    repo: "https://github.com/mohe-12/moziblog",
+    repo: "https://github.com/mohe-12/",
     desc: "A multi-category content publishing platform designed to organize and present articles across technology, sports, and business. The project combines a modern frontend experience with a Laravel-powered backend.",
     stack: ["Next.js", "TypeScript", "Laravel", "PHP", "MySQL"],
   },
@@ -48,22 +60,11 @@ export const PROJECTS = [
     status: "Completed",
     img: "https://i.postimg.cc/YCNS878j/portfolio-(2).png",
     live: "https://mohammedhasen-new-portfolio.vercel.app/",
-    repo: "https://github.com/mohe-12/portfolio",
+    repo: "https://github.com/mohe-12/",
     desc: "A responsive personal portfolio platform developed to present professional experience, technical capabilities, software projects, and career-related information through a refined digital identity.",
     stack: ["React.js", "Next.js", "Tailwind CSS"],
   },
-] as {
-  n: string;
-  title: string;
-  category: string;
-  status: string;
-  img: string;
-  live?: string;
-  url?: string;
-  repo?: string;
-  desc: string;
-  stack: string[];
-}[];
+];
 
 export const SERVICES = [
   {

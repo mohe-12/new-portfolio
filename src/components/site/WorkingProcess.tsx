@@ -5,26 +5,44 @@ import { SectionEyebrow } from "@/components/site/SectionEyebrow";
 const processSteps = [
   {
     number: "01",
-    title: "Business Planning",
+    title: "Discovery & Planning",
     description:
-      "We clarify your goals, audience and requirements to define a practical direction for the project.",
+      "I understand the project goals, user needs, and technical requirements to define a clear development plan.",
     icon: Lightbulb,
   },
   {
     number: "02",
-    title: "Design Strategy",
+    title: "Design & Architecture",
     description:
-      "I shape the experience and system architecture, then turn the strategy into a focused design.",
+      "I plan the user experience, application structure, and technology stack to create a maintainable solution.",
     icon: ClipboardCheck,
   },
   {
     number: "03",
-    title: "Build & Launch",
+    title: "Development & Deployment",
     description:
-      "I build, test and launch a polished solution that is reliable, scalable and ready to grow.",
+      "I develop responsive features, test functionality, and deploy the application for real-world use.",
     icon: ChartNoAxesCombined,
   },
 ];
+
+function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
+  return (
+    <Reveal className="mx-auto mb-12 max-w-2xl text-left sm:mb-14 sm:text-center">
+      <SectionEyebrow className="text-primary">{eyebrow}</SectionEyebrow>
+
+      <h2 className="mt-3 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
+        {title}
+      </h2>
+
+      {sub && (
+        <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground sm:mx-auto sm:mt-4 sm:text-base">
+          {sub}
+        </p>
+      )}
+    </Reveal>
+  );
+}
 
 function CurvedArrow({ className = "" }: { className?: string }) {
   return (
@@ -73,14 +91,15 @@ export function WorkingProcess() {
       <div className="relative mx-auto max-w-6xl">
         <Reveal variant="right" delay={120}>
           <div className="max-w-2xl sm:mx-auto sm:text-center lg:mx-auto lg:text-center">
-            <SectionEyebrow className="text-primary sm:text-center">Process</SectionEyebrow>
-            <h2 className="mt-3 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.025em] sm:mt-4 sm:text-3xl md:text-4xl">
-              My Working Process
-            </h2>
+            <SectionTitle
+              eyebrow="How I Work"
+              title="From Idea to Implementation"
+              sub="A structured approach to turning requirements into functional, reliable digital solutions."
+            />
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-12 sm:grid-cols-3 sm:gap-5 lg:mt-16 lg:gap-8">
+        <div className="mt-12 grid gap-12 md:grid-cols-3 sm:gap-5 lg:mt-16 lg:gap-8">
           {processSteps.map((step, index) => {
             const Icon = step.icon;
 

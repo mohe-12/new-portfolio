@@ -1,173 +1,292 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
 import { BrandLogo } from "./BrandLogo";
 import { NAV } from "./data";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>("home");
+  const [active, setActive] = useState("home");
+
   const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(y / max, 1) : 0);
-      setScrolled(y > 28);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
 
-      let current = "home";
-      for (const n of NAV) {
-        const el = document.getElementById(n.id);
-        if (el && el.getBoundingClientRect().top <= 160) {
-          current = n.id;
-        }
-      }
-      setActive(current);
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+  // Close the mobile menu.
+  const closeMenu = useCallback(() => {
+    setOpen(false);
   }, []);
 
+  // Scroll progress and active navigation tracking.
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    let frameId = 0;
+
+    const updateScrollState = () => {
+      const scrollY = window.scrollY;
+
+      const documentHeight = document.documentElement.scrollHeight;
+
+      const viewportHeight = window.innerHeight;
+
+      const maxScroll = documentHeight - viewportHeight;
+
+      const nextProgress = maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0;
+
+      let current = "home";
+
+      for (const item of NAV) {
+        const element = document.getElementById(item.id);
+
+        if (element && element.getBoundingClientRect().top <= 160) {
+          current = item.id;
+        }
+      }
+
+      setProgress((previous) =>
+        Math.abs(previous - nextProgress) > 0.002 ? nextProgress : previous,
+      );
+
+      setActive((previous) => (previous !== current ? current : previous));
     };
-    const onResize = () => {
-      if (window.innerWidth >= 768) setOpen(false);
+
+    const handleScroll = () => {
+      if (frameId) return;
+
+      frameId = window.requestAnimationFrame(() => {
+        updateScrollState();
+        frameId = 0;
+      });
     };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onResize);
+
+    updateScrollState();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", handleScroll);
+
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
+  }, []);
+
+  // Lock background scrolling while the mobile menu is open.
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
+  // Focus management, keyboard navigation, and Escape handling.
+  useEffect(() => {
+    if (!open) {
+      if (wasOpenRef.current) {
+        menuButtonRef.current?.focus();
+        wasOpenRef.current = false;
+      }
+
+      return;
+    }
+
+    wasOpenRef.current = true;
+
+    const menu = menuRef.current;
+
+    if (!menu) return;
+
+    // Move focus into the menu after it opens.
+    const firstFocusable = menu.querySelector<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex="0"]',
+    );
+
+    firstFocusable?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusableElements = Array.from(
+        menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]'),
+      ).filter((element) => {
+        return element.getClientRects().length > 0;
+      });
+
+      if (focusableElements.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey) {
+        if (document.activeElement === first || !menu.contains(document.activeElement)) {
+          event.preventDefault();
+          last?.focus();
+        }
+      } else {
+        if (document.activeElement === last || !menu.contains(document.activeElement)) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open, closeMenu]);
+
+  // Close the mobile menu when entering desktop layout.
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        closeMenu();
+      }
+    };
+
+    mediaQuery.addEventListener("change", handleBreakpointChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleBreakpointChange);
+    };
+  }, [closeMenu]);
+
+  const motionTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : { type: "spring" as const, stiffness: 380, damping: 30 };
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="h-[2px] w-full bg-transparent">
+      {/* Scroll progress indicator */}
+      <div className="h-[2px] w-full bg-transparent" aria-hidden="true">
         <div
-          className="h-full bg-gradient-to-r from-primary via-primary-glow to-accent transition-[width] duration-150"
+          className="h-full bg-gradient-to-r from-primary via-primary-glow to-accent motion-reduce:transition-none"
           style={{ width: `${progress * 100}%` }}
         />
       </div>
 
-      <div className="px-3 pt-2.5 sm:px-6 sm:pt-3">
+      {/* Main navigation */}
+      <div className="px-3 pt-3 sm:px-6 sm:pt-4">
         <nav
           aria-label="Primary navigation"
-          className={`mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl px-3 py-2 transition-[background-color,border-color,color,box-shadow] duration-300 sm:gap-3 sm:px-4 ${
-            scrolled
-              ? "border border-border/70 bg-card/90 text-foreground shadow-soft backdrop-blur-xl"
-              : "border border-primary-foreground/15 bg-primary-foreground/[0.06] text-primary-foreground backdrop-blur-xl"
-          }`}
+          className="mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full border border-white/70 bg-white/95 px-3 py-2 text-[#103958] shadow-[0_14px_40px_rgba(16,57,88,0.16),0_2px_8px_rgba(16,57,88,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-[#103958]/5 backdrop-blur-2xl transition-[background-color,border-color,box-shadow] duration-300 motion-reduce:transition-none sm:gap-4 sm:px-5 sm:py-2.5"
         >
+          {/* Brand logo */}
           <Link
             to="/"
             hash="home"
-            onClick={() => setOpen(false)}
-            className="group flex min-w-0 shrink-0 items-center gap-2 pl-0.5"
+            onClick={closeMenu}
+            className="group flex min-w-0 shrink-0 items-center gap-2 pl-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
             aria-label="Mohammed Hasen — Back to top"
           >
-            <BrandLogo
-              className={`h-8 w-auto transition-transform duration-300 group-hover:scale-[1.03] sm:h-9 ${
-                scrolled
-                  ? "[&_.stroke-primary]:stroke-primary"
-                  : "[&_.stroke-primary]:stroke-primary-foreground"
-              }`}
-            />
+            <BrandLogo className="h-7 w-auto transition-transform duration-300 motion-reduce:transition-none group-hover:scale-[1.03] sm:h-8 lg:h-9 [&_.stroke-primary]:stroke-primary" />
           </Link>
 
-          <ul
-            className={`hidden items-center gap-0.5 rounded-xl p-1 transition-colors duration-300 md:flex ${
-              scrolled
-                ? "border border-border/60 bg-secondary/70"
-                : "border border-primary-foreground/15 bg-primary-foreground/10"
-            }`}
-          >
-            {NAV.map((n) => {
-              const isActive = active === n.id;
+          {/* Desktop navigation */}
+          <ul className="hidden items-center gap-0.5 rounded-full border border-border/60 bg-secondary/60 p-1 transition-colors duration-300 md:flex">
+            {NAV.map((item) => {
+              const isActive = active === item.id;
+
               return (
-                <li key={n.id} className="relative">
+                <li key={item.id} className="relative">
                   <Link
                     to="/"
-                    hash={n.id}
+                    hash={item.id}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative z-10 block whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors duration-200 lg:px-3 lg:text-sm ${
+                    className={`relative z-10 block whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 lg:px-3 lg:text-xs ${
                       isActive
-                        ? scrolled
-                          ? "text-primary-foreground"
-                          : "text-primary"
-                        : scrolled
-                          ? "text-secondary-foreground/80 hover:text-foreground"
-                          : "text-primary-foreground/85 hover:text-primary-foreground"
+                        ? "text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="header-active-pill"
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0 }
-                            : { type: "spring", stiffness: 380, damping: 30 }
-                        }
-                        className={`absolute inset-0 -z-10 rounded-lg shadow-sm ${
-                          scrolled ? "bg-primary" : "bg-primary-foreground"
-                        }`}
+                        transition={motionTransition}
+                        className="absolute inset-0 -z-10 rounded-full bg-primary shadow-sm"
                       />
                     )}
-                    {n.label}
+
+                    {item.label}
                   </Link>
                 </li>
               );
             })}
           </ul>
 
+          {/* Header actions */}
           <div className="flex shrink-0 items-center gap-2">
+            {/* Desktop contact button */}
             <Link
               to="/"
               hash="contact"
-              className="group relative hidden min-h-10 items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-xl bg-accent px-3.5 py-2 text-xs font-bold text-accent-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow sm:inline-flex lg:px-4 lg:text-sm"
+              className="group relative hidden min-h-10 items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-full bg-[#F2B632] px-4 py-2 text-xs font-bold text-[#103958] shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f5c34c] hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none md:inline-flex lg:px-5 lg:text-sm"
             >
               <Sparkles className="size-3.5" />
-              Let&apos;s talk
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              Let's talk
+              <ArrowUpRight className="size-4 transition-transform duration-300 motion-reduce:transition-none group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 motion-reduce:transition-none group-hover:translate-x-full"
+              />
             </Link>
+
+            {/* Mobile menu toggle */}
             <button
+              ref={menuButtonRef}
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              onClick={() => setOpen((prev) => !prev)}
-              className={`relative grid size-10 place-items-center rounded-xl transition-all duration-200 active:scale-95 md:hidden ${
+              onClick={() => setOpen((previous) => !previous)}
+              className={`relative grid size-10 shrink-0 place-items-center rounded-full transition-all duration-200 active:scale-95 motion-reduce:transition-none md:hidden ${
                 open
                   ? "bg-accent text-accent-foreground"
-                  : scrolled
-                    ? "border border-border bg-secondary/80 text-foreground"
-                    : "border border-primary-foreground/25 bg-primary-foreground/10 text-primary-foreground"
+                  : "border border-border/70 bg-secondary/70 text-foreground hover:bg-secondary"
               }`}
             >
               <span className="relative block h-3.5 w-4.5">
                 <span
-                  className={`absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ${
+                  className={`absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 motion-reduce:transition-none ${
                     open ? "top-1.5 rotate-45" : "top-0"
                   }`}
                 />
+
                 <span
-                  className={`absolute left-0 top-1.5 h-0.5 rounded-full bg-current transition-all duration-300 ${
+                  className={`absolute left-0 top-1.5 h-0.5 rounded-full bg-current transition-all duration-300 motion-reduce:transition-none ${
                     open ? "w-0 opacity-0" : "w-3/4 opacity-100"
                   }`}
                 />
+
                 <span
-                  className={`absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 ${
+                  className={`absolute left-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 motion-reduce:transition-none ${
                     open ? "top-1.5 -rotate-45" : "top-3"
                   }`}
                 />
@@ -177,45 +296,56 @@ export function SiteHeader() {
         </nav>
       </div>
 
-      <div
-        aria-hidden="true"
-        onClick={() => setOpen(false)}
-        className={`fixed inset-0 -z-10 bg-foreground/35 backdrop-blur-md transition-opacity duration-300 md:hidden ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
+      {/* Mobile backdrop */}
+      <button
+        type="button"
+        aria-label="Close navigation menu"
+        tabIndex={open ? 0 : -1}
+        onClick={closeMenu}
+        className={`fixed inset-0 -z-10 cursor-default bg-foreground/30 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none md:hidden ${
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
 
+      {/* Mobile navigation dialog */}
       <div
+        ref={menuRef}
         id="mobile-menu"
         role="dialog"
-        aria-modal="true"
+        aria-modal={open ? true : undefined}
         aria-label="Site navigation"
         aria-hidden={!open}
-        className={`absolute inset-x-3 top-[4.5rem] origin-top overflow-hidden rounded-2xl border border-border bg-card/95 text-card-foreground shadow-glow backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(.2,.8,.2,1)] sm:inset-x-auto sm:right-6 sm:w-[23rem] md:hidden ${
+        className={`absolute inset-x-3 top-[4.75rem] origin-top overflow-hidden rounded-[1.5rem] border border-border/70 bg-card/95 text-card-foreground shadow-2xl shadow-foreground/10 backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none sm:inset-x-auto sm:right-6 sm:w-[23rem] md:hidden ${
           open
             ? "visible translate-y-0 scale-100 opacity-100"
             : "invisible -translate-y-2 scale-95 opacity-0"
         }`}
       >
-        <div className="pointer-events-none absolute -right-14 -top-14 size-44 rounded-full bg-primary-glow/15 blur-3xl" />
+        {/* Decorative background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-14 -top-14 size-44 rounded-full bg-primary-glow/15 blur-3xl"
+        />
 
-        <div className="relative max-h-[calc(100dvh-5.5rem)] overflow-y-auto p-3">
+        <div className="relative max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain p-3">
           <p className="px-3 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
             Navigation
           </p>
 
+          {/* Mobile navigation links */}
           <ul className="space-y-1">
-            {NAV.map((n, i) => {
-              const isActive = active === n.id;
+            {NAV.map((item, index) => {
+              const isActive = active === item.id;
+
               return (
-                <li key={n.id}>
+                <li key={item.id}>
                   <Link
                     to="/"
-                    hash={n.id}
+                    hash={item.id}
                     tabIndex={open ? 0 : -1}
-                    onClick={() => setOpen(false)}
+                    onClick={closeMenu}
                     aria-current={isActive ? "location" : undefined}
-                    className={`group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                    className={`group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset ${
                       isActive ? "bg-primary/10 text-primary" : "text-foreground hover:bg-secondary"
                     }`}
                   >
@@ -226,15 +356,23 @@ export function SiteHeader() {
                           : "bg-secondary text-secondary-foreground group-hover:bg-primary/15 group-hover:text-primary"
                       }`}
                     >
-                      {String(i + 1).padStart(2, "0")}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
+
                     <span className="min-w-0 flex-1 truncate font-display text-sm font-semibold">
-                      {n.label}
+                      {item.label}
                     </span>
+
                     {isActive ? (
-                      <span className="size-2 shrink-0 rounded-full bg-primary" />
+                      <span
+                        aria-hidden="true"
+                        className="size-2 shrink-0 rounded-full bg-primary"
+                      />
                     ) : (
-                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none"
+                      />
                     )}
                   </Link>
                 </li>
@@ -242,16 +380,17 @@ export function SiteHeader() {
             })}
           </ul>
 
+          {/* Mobile contact button */}
           <div className="mt-2 border-t border-border/70 p-3 pt-4">
             <Link
               to="/"
               hash="contact"
               tabIndex={open ? 0 : -1}
-              onClick={() => setOpen(false)}
-              className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-bold text-accent-foreground shadow-soft transition active:scale-[0.98]"
+              onClick={closeMenu}
+              className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F2B632] px-4 py-3 text-sm font-bold text-[#103958] shadow-soft transition hover:bg-[#f5c34c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B632] focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-[0.98] motion-reduce:transition-none"
             >
               <Sparkles className="size-4" />
-              Let&apos;s talk
+              Let's talk
               <ArrowUpRight className="size-4" />
             </Link>
           </div>
