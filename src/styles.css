@@ -51,6 +51,11 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-panel: var(--hero-panel);
+  --color-hero-border: var(--hero-border);
+  --color-hero-cyan: var(--hero-cyan);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -223,6 +228,11 @@ p {
   --hero-mid: #155d85;
   --hero-sky: #287da8;
   --hero-glow: rgb(173 224 249 / 0.22);
+  --hero-foreground: oklch(0.98 0.008 240);
+  --hero-muted: oklch(0.88 0.025 235);
+  --hero-panel: oklch(0.16 0.035 245 / 0.72);
+  --hero-border: oklch(0.9 0.02 240 / 0.24);
+  --hero-cyan: oklch(0.88 0.08 220);
 
   position: relative;
   background-color: var(--hero-deep);
